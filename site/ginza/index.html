@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Garden After Us — Ginza</title>
+<link rel="icon" href="./sprig.svg">
+<style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--paper:#fffbed;--dark:#0e201fd6}body{color:var(--paper);background:#142325;margin:0;font:13px system-ui;overflow:hidden}canvas{touch-action:none;cursor:grab;width:100vw;height:100dvh;display:block}canvas:active{cursor:grabbing}header,footer,aside,nav,section,output{position:fixed}header,footer,aside{pointer-events:none;text-shadow:0 1px 6px #0e191c80}header,footer{background:linear-gradient(#0a171e91,#0000);padding:4.25vh 3.4vw 9vh;inset:0 0 auto}header{letter-spacing:.013em;font:clamp(20px,2.1vw,34px) Georgia,serif}small{letter-spacing:.28em;margin-top:9px;font:11px system-ui;display:block}footer{letter-spacing:.075em;background:linear-gradient(#0000,#071216ae);padding:11vh 3.4vw 4vh;font-size:12px;inset:auto 0 0}header a{color:inherit;pointer-events:auto;letter-spacing:.09em;text-underline-offset:4px;text-decoration-color:#fff9}header a:hover{text-decoration-color:currentColor}footer b{letter-spacing:.13em;margin-right:7px;font:700 12px Georgia}footer span{white-space:nowrap;margin-right:21px;line-height:2}nav,section{align-items:center;gap:6px;display:flex;right:3.4vw}nav{top:4.25vh}section{bottom:3.5vh}nav div,nav>button,section{background:var(--dark);-webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px);border:1px solid #ffffff37;border-radius:26px;padding:3px}button,select{color:inherit;cursor:pointer;letter-spacing:.055em;background:0 0;border:0;border-radius:24px;padding:8px 16px;font:16px Georgia}button:hover,select:hover{background:#ffffff25}button.active{background:var(--paper);color:#182821}nav>button,select{padding:11px 15px;font:12px system-ui}select{padding:6px 12px}option{color:ivory;background:#17312d}aside{text-align:center;letter-spacing:.14em;width:100vw;top:46%}body:not(.ready) :is(header,nav,footer,section){visibility:hidden}body:not(.ready) canvas{opacity:0}body.hide :is(header,footer,nav,section){display:none}output{background:var(--dark);padding:10px;font:12px monospace;display:none;bottom:11vh;left:3.4vw}.perf output{display:block}@media (width<=900px){footer span:nth-child(n+4){display:none}footer span{margin-right:12px}}@media (width<=650px){header{font-size:18px}nav{top:15vh;left:3.4vw;right:auto}small{font-size:10px}button{padding:7px 12px}footer{font-size:11px}footer span:not(:nth-child(2)){display:none}}</style>
+<meta name="description" content="銀座四丁目交差点の2026年と2126年を歩く、WebGPUによる3D作品。">
+<meta property="og:title" content="銀座四丁目交差点 — The Garden After Us">
+<meta property="og:url" content="https://kei460.github.io/the-garden-after-us/ginza/">
+<meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
+  <script type="module" crossorigin src="./assets/index-CTtyUY-N.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-core-BYqXw47Y.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-tsl-D1S2mV8m.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-renderer-_40gNkOO.js">
+</head>
+<body>
+<canvas aria-label="銀座四丁目交差点。WASDで歩行、ドラッグで見回し、Tで年代を切り替えます。"></canvas>
+<header>The Garden After Us<small>GINZA　 /　 銀座四丁目　 /　 <a class="places" href="../">場所を選び直す</a>　 /　 <a href="./CREDITS.txt" target="_blank" rel="noopener">クレジット ↗</a></small></header>
+<nav aria-label="年代と音"><div><button>2026</button><button>2126</button></div><button id="audio" aria-label="環境音" aria-pressed="false">音 OFF</button></nav>
+<aside role="status">銀座四丁目を読み込み中　·　WebGPU</aside>
+<footer>
+<span><b>WASD</b>歩く</span><span>ドラッグで見回す</span><span><b>T</b>年代</span><span><b>R</b>初期位置</span><span><b>H</b>表示</span><span><b>P</b>計測</span><span><b>B</b>衝突範囲</span>
+</footer>
+<section><select aria-label="視点を移動" id="view">
+<option value="-1" disabled>自由に探索中</option>
+<option value="0">1　四丁目交差点</option>
+<option value="1">2　和光の正面</option>
+<option value="2">3　ショーウィンドウ</option>
+<option value="3">4　銀座三越</option>
+<option value="4">5　GINZA PLACE</option>
+<option value="5">6　時計塔を望む</option>
+<option value="6">7　三愛跡地</option>
+<option value="7">8　雨上がりの路面</option>
+<option value="8">9　中央通りの街角</option>
+<option value="9">0　NISSAN CROSSING</option>
+<option value="10">和光の曲面ガラス</option>
+<option value="11">歩道と排水溝</option>
+<option value="12">和光脇の通り</option>
+<option value="13">すずらん通り</option>
+<option value="14">晴海通り・三越側</option>
+<option value="15">三越のライオン像</option>
+<option value="16">三越の飾り窓</option>
+<option value="17">日産の展示台</option>
+<option value="18">和光前の木立</option>
+<option value="19">中央通り・京橋方面</option>
+<option value="20">中央通り・新橋方面</option>
+<option value="21">晴海通り・有楽町方面</option>
+<option value="22">晴海通り・築地方面</option>
+</select></section>
+<output></output><span id="year" hidden></span>
+
+<style>.places,.garden-links a{color:inherit;pointer-events:auto;text-underline-offset:4px;-webkit-text-decoration:underline #fff9;text-decoration:underline #fff9}.garden-links{letter-spacing:.06em;align-items:center;gap:20px;font:12px/1.7 system-ui;display:flex}.signature{position:relative}.signature .garden-links{white-space:nowrap;padding-top:10px;position:absolute;top:100%;left:0}.garden-links a,.places{text-shadow:0 1px 4px #0a1816,0 1px 9px #071715;padding-block:7px}body.locked .garden-links,body.ready #garden-loading{display:none}#garden-loading{text-align:center;z-index:7;width:100%;font:13px system-ui;position:fixed;top:calc(50% + 142px);left:0}#garden-error{z-index:100;color:#f3f2ec;text-align:center;background:#192a22;place-content:center;padding:26px;font:15px/1.9 system-ui;display:grid;position:fixed;inset:0}#garden-error[hidden]{display:none}#garden-error h1{letter-spacing:.035em;font:30px/1.25 Georgia,serif}#garden-error p{text-wrap:pretty;max-width:30em;margin:1em auto}#garden-error .garden-links{justify-content:center;margin-top:1em;font-size:14px}@media (width<=700px){.signature .garden-links{gap:14px;padding-top:3px;font-size:11px}body.ginza small{letter-spacing:.09em;font-size:10px;line-height:2}body.ginza nav{top:calc(4.25vh + 64px)}body.ginza section{max-width:49vw}body.ginza select{min-width:0}body.ginza footer{max-width:49vw;padding-bottom:3.5vh;line-height:1.4}body.ginza footer span{white-space:normal;margin:0;font-size:10px}}@media (height<=460px){#garden-loading{top:auto;bottom:3vh}}</style>
+<div id="garden-loading"><a class="places" href="../">場所を選び直す</a></div>
+<div id="garden-error" role="alert" lang="ja" hidden>
+  <div>
+    <h1 lang="en">The Garden After Us</h1>
+    <p id="garden-reason">3Dの初期化に失敗しました。通信状態と、ブラウザのグラフィック アクセラレーションを確認してから再読み込みしてください。</p>
+    <div class="garden-links"><a class="places" href="../">場所を選び直す</a><a href="./CREDITS.txt" target="_blank" rel="noopener">クレジット ↗</a></div>
+  </div>
+</div>
+<script>
+(() => {
+  document.body.classList.add('ginza')
+  function failed(){
+    const panel = document.getElementById('garden-error')
+    if (!panel.hidden) return
+    if (document.pointerLockElement) document.exitPointerLock()
+    if (!navigator.gpu) document.getElementById('garden-reason').textContent =
+      'この環境ではWebGPUを利用できません。3Dの探索にはWebGPU対応のPCブラウザをお使いください。トップでは両年代の風景を楽しめます。'
+    panel.hidden = false
+    for (const item of document.body.children) if (item !== panel) item.inert = true
+    panel.querySelector('a').focus()
+  }
+  document.addEventListener('pointerlockchange', () => document.body.classList.toggle('locked', !!document.pointerLockElement))
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.pointerLockElement) document.exitPointerLock()
+  })
+  document.addEventListener('garden-failed', failed)
+  window.addEventListener('error', e => {
+    if (!document.body.classList.contains('ready') && (e.error || e.target?.tagName === 'SCRIPT')) failed()
+  },true)
+  window.addEventListener('unhandledrejection', () => { if (!document.body.classList.contains('ready')) failed() })
+  if (!navigator.gpu) failed()
+})()
+</script>
+</body>
+</html>

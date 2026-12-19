@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#192620">
+  <link rel="icon" type="image/svg+xml" href="./sprig.svg">
+  <title>JIYŪGAOKA — The Garden After Us</title>
+<meta name="description" content="自由が丘駅の2026年と2126年を歩く、WebGPUによる3D作品。">
+<meta property="og:title" content="自由が丘駅 — The Garden After Us">
+<meta property="og:url" content="https://kei460.github.io/the-garden-after-us/jiyugaoka/">
+<meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
+  <script type="module" crossorigin src="./assets/index-CYV_a2WA.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-core-DakpBChK.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-tsl-Bn-U-jjm.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-renderer-D_YN5V6J.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-D3edzJgj.css">
+</head>
+<body class="help">
+  <canvas tabindex="0"></canvas>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 52 60">
+        <path d="M9 55Q29 38 32 14M18 46Q2 37 6 22Q20 30 18 46ZM24 37Q35 22 47 26Q42 38 24 37ZM31 22Q26 9 38 3Q39 13 31 22Z"/>
+        <path d="M19 46Q28 42 36 49Q26 54 19 46ZM21 32Q12 25 17 12Q25 19 21 32Z"/>
+        <circle cx="11" cy="13" r="1.6" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+      <symbol id="adjust" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+      <symbol id="hide" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.4Q16 3 22 12q-1.3 2.4-3.5 4.2M6 7Q3.7 9 2 12q5.5 9 14.1 6M9.3 9.3a3.8 3.8 0 0 0 5.4 5.4"/></symbol>
+      <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10h4l5-5v14l-5-5H3Z"/></symbol>
+      <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.6" y="2" width="12.8" height="20" rx="6.4"/><path d="M12 6v4"/></symbol>
+    </defs>
+  </svg>
+  <div id="loading">
+    <div>
+      <svg class="leaf"><use href="#sprig"/></svg>
+      <div class="title">JIYŪGAOKA</div><div class="subtitle">The Garden After Us</div>
+      <div class="line" role="progressbar" aria-labelledby="status" aria-valuenow="0"></div>
+      <div id="status" role="status" data-en="Preparing the garden">庭を読み込んでいます</div>
+    </div>
+  </div>
+  <main id="hud">
+    <header>
+      <div class="signature"><div class="garden-links"><a class="places" href="../">場所を選び直す</a><a href="./third-party.txt" target="_blank" rel="noopener">クレジット ↗</a></div>
+        <svg class="leaf"><use href="#sprig"/></svg>
+        <div><h1 class="title">JIYŪGAOKA</h1><div class="subtitle">The Garden After Us</div></div>
+      </div>
+      <div class="years glass" role="group" aria-label="時代 / Year">
+        <button data-year="2026" aria-keyshortcuts="T">2026</button>
+        <button data-year="2126" aria-keyshortcuts="T">2126</button>
+      </div>
+    </header>
+    <output id="year" class="sr" aria-live="off">2026</output>
+    <div id="stick"><div id="stickKnob"></div></div>
+    <button id="btnCrouch" class="glass" aria-pressed="false" data-en="Crouch">かがむ</button>
+    <footer>
+      <div class="platform" role="group" aria-label="東横線 ホーム切替 / Switch platforms">
+        <div class="platformText"><b data-en="Jiyūgaoka">自由が丘駅</b><span data-en="Tōyoko Line">東急東横線</span></div>
+        <div class="tracks glass">
+          <button data-island="0" data-en="Tracks 3–4">3・4番線</button>
+          <button data-island="1" data-en="Tracks 5–6">5・6番線</button>
+        </div>
+      </div>
+      <div class="hint"><svg><use href="#mouse"/></svg><span data-en="Click to explore">クリックして歩く</span></div>
+      <nav class="tools glass" aria-label="操作 / Controls">
+        <button id="btnMute" aria-pressed="false" aria-label="消音" data-tooltip="Mute" aria-keyshortcuts="M"><svg><use href="#sound"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 10 5 5m0-5-5 5"/></svg></button>
+        <button aria-keyshortcuts="H" data-panel="guide" aria-label="操作ガイド" data-tooltip="Guide" aria-controls="guide" aria-expanded="false"><svg><use href="#book"/></svg></button>
+        <button data-panel="settings" aria-label="設定" data-tooltip="Settings" aria-controls="settings" aria-expanded="false"><svg><use href="#adjust"/></svg></button>
+        <button id="hideUI" aria-label="UIを隠す" data-tooltip="Hide UI" aria-keyshortcuts="Shift+H"><svg><use href="#hide"/></svg></button>
+      </nav>
+    </footer>
+    <button id="transfer" hidden aria-keyshortcuts="E"></button>
+    <section id="guide" hidden>
+      <h2 data-en="Controls">操作ガイド</h2>
+      <button class="close" aria-label="閉じる" data-tooltip="Close">×</button>
+      <div class="desktop">
+        <p><span data-en="Look around">視点を動かす</span><kbd data-en="Mouse / Arrows">マウス・矢印</kbd></p>
+        <p><span data-en="Walk">移動</span><kbd>W A S D</kbd></p>
+        <p><span data-en="Brisk walk / Crouch">早歩き・かがむ</span><kbd>Shift / C</kbd></p>
+        <p><span data-en="Switch year">時代を切り替える</span><kbd>T</kbd></p>
+        <p><span data-en="Show or hide UI">UIを表示・非表示</span><kbd>Shift + H</kbd></p>
+        <p><span data-en="Release mouse">マウスを解放</span><kbd>Esc</kbd></p>
+      </div>
+      <div class="touch" data-en="Use the left stick to walk and swipe to look around. Tap to restore hidden controls.">左のスティックで歩き、画面をなぞって見回します。UIを隠した後はタップで戻せます。</div>
+      <small data-en="Switch platforms at the bottom left or press E by the stairs.">左下の番線ボタンでホームを切り替えます。階段の手前では E でも移動できます。</small>
+    </section>
+    <section id="settings" hidden>
+      <h2 data-en="Settings">設定</h2>
+      <button class="close" aria-label="閉じる" data-tooltip="Close">×</button>
+      <p><span data-en="Reflections">水面反射</span><span class="choice"><button id="ssr">SSR</button><button id="planar" data-en="Planar">平面</button></span></p>
+      <button class="row" id="btnPerf" aria-pressed="false"><span data-en="Performance">負荷表示</span><i></i></button>
+      <button class="row" id="btnRestart"><span data-en="Return to the start">最初に戻る</span><kbd>R</kbd></button>
+      <small class="desktop" data-en="M   Sound    /    F   Reflections    /    P   Stats">M　消音　　F　反射　　P　負荷表示</small>
+      <a href="./third-party.txt" target="_blank" rel="noopener" data-en="Credits &amp; licenses">クレジット・ライセンス ↗</a>
+    </section>
+  </main>
+  <div id="perf" aria-hidden="true">
+    <div class="perf-head"><span id="perfFps">-- FPS</span><span id="perfMode">WebGPU</span></div>
+    <svg id="perfGraph" viewBox="0 0 172 26" preserveAspectRatio="none" aria-hidden="true">
+      <line id="perfRef60" x1="0" y1="13" x2="172" y2="13" stroke="#ffffff2e" stroke-width="1" stroke-dasharray="2 2"/>
+      <polygon id="perfFill" fill="#85dba028" points=""/>
+      <polyline id="perfLine" fill="none" stroke="#85dba0" stroke-width="1.3" stroke-linejoin="round" points=""/>
+    </svg>
+    <dl class="perf-grid">
+      <dt>Frame</dt><dd id="perfFrame">—</dd>
+      <dt title="Sum of GPU passes. May include overlapping work.">GPU Σ</dt><dd id="perfGpu">—</dd>
+      <dt>CPU</dt><dd id="perfCpu">—</dd>
+      <dt>Draws</dt><dd id="perfDraws">—</dd>
+      <dt id="perfHeapRow">Heap</dt><dd id="perfHeap">—</dd>
+      <dt>Res</dt><dd id="perfRes">—</dd>
+    </dl>
+  </div>
+<div id="fade"></div>
+<style>.places,.garden-links a{color:inherit;pointer-events:auto;text-underline-offset:4px;-webkit-text-decoration:underline #fff9;text-decoration:underline #fff9}.garden-links{letter-spacing:.06em;align-items:center;gap:20px;font:12px/1.7 system-ui;display:flex}.signature{position:relative}.signature .garden-links{white-space:nowrap;padding-top:10px;position:absolute;top:100%;left:0}.garden-links a,.places{text-shadow:0 1px 4px #0a1816,0 1px 9px #071715;padding-block:7px}body.locked .garden-links,body.ready #garden-loading{display:none}#garden-loading{text-align:center;z-index:7;width:100%;font:13px system-ui;position:fixed;top:calc(50% + 142px);left:0}#garden-error{z-index:100;color:#f3f2ec;text-align:center;background:#192a22;place-content:center;padding:26px;font:15px/1.9 system-ui;display:grid;position:fixed;inset:0}#garden-error[hidden]{display:none}#garden-error h1{letter-spacing:.035em;font:30px/1.25 Georgia,serif}#garden-error p{text-wrap:pretty;max-width:30em;margin:1em auto}#garden-error .garden-links{justify-content:center;margin-top:1em;font-size:14px}@media (width<=700px){.signature .garden-links{gap:14px;padding-top:3px;font-size:11px}body.ginza small{letter-spacing:.09em;font-size:10px;line-height:2}body.ginza nav{top:calc(4.25vh + 64px)}body.ginza section{max-width:49vw}body.ginza select{min-width:0}body.ginza footer{max-width:49vw;padding-bottom:3.5vh;line-height:1.4}body.ginza footer span{white-space:normal;margin:0;font-size:10px}}@media (height<=460px){#garden-loading{top:auto;bottom:3vh}}</style>
+<div id="garden-loading"><a class="places" href="../">場所を選び直す</a></div>
+<div id="garden-error" role="alert" lang="ja" hidden>
+  <div>
+    <h1 lang="en">The Garden After Us</h1>
+    <p id="garden-reason">3Dの初期化に失敗しました。通信状態と、ブラウザのグラフィック アクセラレーションを確認してから再読み込みしてください。</p>
+    <div class="garden-links"><a class="places" href="../">場所を選び直す</a><a href="./third-party.txt" target="_blank" rel="noopener">クレジット ↗</a></div>
+  </div>
+</div>
+<script>
+(() => {
+  document.body.classList.add('jiyugaoka')
+  function failed(){
+    const panel = document.getElementById('garden-error')
+    if (!panel.hidden) return
+    if (document.pointerLockElement) document.exitPointerLock()
+    if (!navigator.gpu) document.getElementById('garden-reason').textContent =
+      'この環境ではWebGPUを利用できません。3Dの探索にはWebGPU対応のPCブラウザをお使いください。トップでは両年代の風景を楽しめます。'
+    panel.hidden = false
+    for (const item of document.body.children) if (item !== panel) item.inert = true
+    panel.querySelector('a').focus()
+  }
+  document.addEventListener('pointerlockchange', () => document.body.classList.toggle('locked', !!document.pointerLockElement))
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.pointerLockElement) document.exitPointerLock()
+  })
+  document.addEventListener('garden-failed', failed)
+  window.addEventListener('error', e => {
+    if (!document.body.classList.contains('ready') && (e.error || e.target?.tagName === 'SCRIPT')) failed()
+  },true)
+  window.addEventListener('unhandledrejection', () => { if (!document.body.classList.contains('ready')) failed() })
+  if (!navigator.gpu) failed()
+})()
+</script>
+</body>
+</html>

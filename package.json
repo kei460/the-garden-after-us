@@ -1,0 +1,18 @@
+{
+  "name": "the-garden-after-us",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "preview": "node tools/preview.mjs",
+    "validate": "node tools/validate.mjs",
+    "check:remote": "node tools/check-remote.mjs",
+    "versions": "node tools/versions.mjs",
+    "update:jiyugaoka": "node tools/update.mjs jiyugaoka",
+    "update:ginza": "node tools/update.mjs ginza",
+    "update:all": "node tools/update.mjs all",
+    "restore": "node tools/restore.mjs",
+    "record": "node tools/record.mjs",
+    "test": "node --test tools/*.test.mjs"
+  }
+}

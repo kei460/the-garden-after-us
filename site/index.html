@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Garden After Us — 自由が丘駅と銀座四丁目交差点</title>
+  <meta name="description" content="人間が去ったあと、街は庭になる。自由が丘駅と銀座四丁目交差点。2026年と2126年、同じ場所のふたつの時間を歩く3D作品。">
+  <meta name="theme-color" content="#f3f2ec">
+  <link rel="canonical" href="https://kei460.github.io/the-garden-after-us/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="The Garden After Us">
+  <meta property="og:description" content="人間が去ったあと、街は庭になる。自由が丘駅と銀座四丁目交差点の今と、100年後を歩く。">
+  <meta property="og:url" content="https://kei460.github.io/the-garden-after-us/">
+  <meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2026年の自由が丘駅と2126年の銀座四丁目交差点">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./media/sprig.svg">
+  <link rel="stylesheet" href="./garden.css">
+  <script defer src="./garden.js"></script>
+</head>
+<body>
+  <header>
+    <img class="sprig" width="120" height="56" src="./media/branch.svg" alt="">
+    <h1 lang="en">The Garden After Us</h1>
+    <p>人間が去ったあと、街は庭になる。</p>
+  </header>
+  <main aria-label="場所を選ぶ">
+    <article>
+      <a class="visit" href="./jiyugaoka/" aria-label="自由が丘駅を探索する">
+        <div class="scene">
+          <img src="./media/jiyugaoka-2026.webp" width="1440" height="900" fetchpriority="high" alt="自由が丘駅の東横線ホーム">
+          <img src="./media/jiyugaoka-2126.webp" class="later" width="1440" height="900" fetchpriority="low" decoding="async" alt="">
+          <span class="date" aria-hidden="true"><span>2026</span><span>2126</span></span>
+        </div>
+        <div class="caption">
+          <h2><span lang="en">Jiyūgaoka</span>自由が丘駅</h2>
+          <span class="enter">探索する<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
+        </div>
+      </a>
+      <div class="switch" role="group" aria-label="自由が丘駅のプレビュー">
+        <button aria-pressed="true">2026</button><button aria-pressed="false">2126</button>
+      </div>
+    </article>
+    <article>
+      <a class="visit" href="./ginza/" aria-label="銀座四丁目交差点を探索する">
+        <div class="scene">
+          <img src="./media/ginza-2026.webp" width="1440" height="900" fetchpriority="high" alt="銀座四丁目交差点と和光の時計塔">
+          <img src="./media/ginza-2126.webp" class="later" width="1440" height="900" fetchpriority="low" decoding="async" alt="">
+          <span class="date" aria-hidden="true"><span>2026</span><span>2126</span></span>
+        </div>
+        <div class="caption">
+          <h2><span lang="en">Ginza</span>銀座四丁目交差点</h2>
+          <span class="enter">探索する<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
+        </div>
+      </a>
+      <div class="switch" role="group" aria-label="銀座四丁目交差点のプレビュー">
+        <button aria-pressed="true">2026</button><button aria-pressed="false">2126</button>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <button aria-controls="about" aria-haspopup="dialog">この作品について</button>
+    <button aria-controls="controls" aria-haspopup="dialog">操作方法</button>
+    <button aria-controls="credits" aria-haspopup="dialog">クレジット</button>
+  </footer>
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="閉じる">×</button></form>
+    <h2 id="about-title">この作品について</h2>
+    <p>いつものホームに、電車が来なくなったら。信号を待つ人のいない交差点に、どんな木が育つだろう。</p>
+    <p>自由が丘駅と銀座四丁目交差点を歩きながら、同じ場所で100年先の景色に切り替えられます。足もとの小さな草や、遠くの屋根にも目を向けてみてください。</p>
+    <p>街並みは実在の場所をもとに再構成しています。2126年の風景は想像で描いたものです。</p>
+  </dialog>
+  <dialog id="controls" aria-labelledby="controls-title">
+    <form method="dialog"><button aria-label="閉じる">×</button></form>
+    <h2 id="controls-title">操作方法</h2>
+    <p>写真にマウスを重ねるか、Tabキーで選ぶと100年後の景色に変わります。タッチ画面では写真の年を選べます。</p>
+    <p>写真を開くと2026年から始まります。探索にはWebGPU対応のPCブラウザとキーボード、マウスをおすすめします。</p>
+    <dl>
+      <dt>共通</dt><dd>WASDで歩き、Tで年代を切り替えます。矢印キーで視点、Mで音を切り替えます。</dd>
+      <dt>自由が丘</dt><dd>画面をクリックしてマウスで見回し、Escで解除。階段前でEを押すか、左下の番線を選ぶと向かいのホームへ移れます。</dd>
+      <dt>銀座</dt><dd>ドラッグで見回し、ホイールで拡大・縮小。右下の一覧から眺める場所を選べます。</dd>
+    </dl>
+  </dialog>
+  <dialog id="credits" aria-labelledby="credits-title">
+    <form method="dialog"><button aria-label="閉じる">×</button></form>
+    <h2 id="credits-title">クレジット</h2>
+    <p>両作品は norio 氏の <a href="https://github.com/norio/tokyo-platform" target="_blank" rel="noopener">tokyo-platform</a> をもとに制作しました。プレビューには各作品の描画を使用しています。</p>
+    <p>銀座の街並みは国土交通省 Project PLATEAU「<a href="https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025" target="_blank" rel="noopener">中央区の3D都市モデル</a>」を加工し、建物や植生を加えています。いずれも非公式の作品です。</p>
+    <ul>
+      <li><a href="./jiyugaoka/third-party.txt" target="_blank" rel="noopener">自由が丘駅の素材とライセンス ↗</a></li>
+      <li><a href="./ginza/CREDITS.txt" target="_blank" rel="noopener">銀座の素材とライセンス ↗</a></li>
+    </ul>
+  </dialog>
+</body>
+</html>

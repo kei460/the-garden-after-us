@@ -1,0 +1,4 @@
+{
+  "jiyugaoka": {"repo":"../examples/station","branch":"release","source":"experiment","baseline":"<first full SHA>"},
+  "ginza": {"repo":"../examples/crossing","branch":"release","source":".","baseline":"<first full SHA>"}
+}

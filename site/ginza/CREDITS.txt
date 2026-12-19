@@ -1,0 +1,289 @@
+# Asset credits
+
+## Skies and surfaces
+
+[Poly Haven](https://polyhaven.com/license) provides these assets under CC0.
+
+- [Qwantani Sunrise](https://polyhaven.com/a/qwantani_sunrise_puresky) and [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) by Greg Zaal and Jarod Guest
+- [Concrete Floor](https://polyhaven.com/a/concrete_floor) and [Forest Floor](https://polyhaven.com/a/forest_floor) by eye-candy.xyz
+- [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) by Dimitrios Savva and Rico Cilliers
+- [Asphalt 02](https://polyhaven.com/a/asphalt_02) and [Concrete Moss](https://polyhaven.com/a/concrete_moss) by Rob Tuytel
+- [Corrugated Iron](https://polyhaven.com/a/corrugated_iron) by Dimitrios Savva and Jenelle van Heerden
+- [Rusty Metal 04](https://polyhaven.com/a/rusty_metal_04) and [Gravel Stones](https://polyhaven.com/a/gravel_stones) by Amal Kumar
+
+## Poster photos and sound
+
+- [Mount Fuji](https://commons.wikimedia.org/wiki/File:0_fuji.JPG) by Shellparakeet and [Spicy miso ramen](https://commons.wikimedia.org/wiki/File:Spicy_miso_ramen.jpg) by Douglas Perkins, both CC0 via Wikimedia Commons
+- [Puddle footsteps](https://freesound.org/people/j1987/sounds/106395/) by j1987, CC0 via [SFX Free](https://sfxfree.com/sound/fs-106395-wet-puddle-boot-footsteps), edited into nine steps
+
+## WebGPU study
+
+The station engine, procedural art and local reference captures B are based on
+[norio/tokyo-platform at 7108fac](https://github.com/norio/tokyo-platform/tree/7108fac20b84eff79ce883fa3d9161f4b738f5e5).
+Copyright (c) 2026 norio. Distributed under the [MIT License](LICENSE.txt).
+Retain this notice and the [dependency notices](third-party.txt) when distributing.
+The station layout, Tokyu rolling stock, wayfinding, weathering placement and two
+illumination volumes have been adapted for Jiyūgaoka. The demonstration is unofficial.
+Photographs of real trains and stations are linked for study only. No such photographs
+or user-supplied concept images were embedded in the scene.
+
+- [Three.js](https://github.com/mrdoob/three.js), [ktx-parse](https://github.com/donmccurdy/ktx-parse) and [gputex](https://github.com/verekia/gputex/blob/main/LICENSE) are MIT-licensed runtime dependencies.
+- [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) is used offline for light transport under MIT.
+- Three.js also bundles [zstddec and Zstandard](https://github.com/donmccurdy/zstddec/blob/main/LICENSE) for KTX2 decompression. The MIT and BSD notices are included with the build.
+
+## The Garden After Us — Ginza
+
+- Based on The Garden After Us — Jiyūgaoka (kei460). Original copyright and MIT notice above apply. The previous section describes the source project. The railway models, railway art, railway logic, and baked station lighting volumes are excluded here.
+- 出典　国土交通省 Project PLATEAU「[3D都市モデル（Project PLATEAU）中央区（2025年度）](https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025)」。3D都市モデルの著作権は当該地方公共団体に帰属。[PLATEAUウェブサイトの利用条件](https://www.mlit.go.jp/plateau/site-policy/)に基づき、公共データ利用規約（第1.0版）で利用。
+- 加工内容　CityGMLから建築物、道路、都市設備を抽出。座標変換、三角形化、テクスチャ再配置、路面の平坦化、建築の差し替え、年代別の創作表現を施した非公式作品です。国土交通省、自治体、各施設が制作または監修したものではありません。
+- The Ginza clock, displays, cars, street props, signage and vegetation layouts are original approximations. Commercial names and signs identify the location. No reference photographs were redistributed separately. The screenshots in evidence are real-time renders of this application and its Jiyūgaoka source project.
+
+## Pass 02 · Asset Reconstruction
+
+- [TOKYO OPEN DRIVE](https://github.com/kexi/tokyo-od-game/tree/3ad0a8866616d2b89e21ceeddea43261b74e2b7a) — Copyright (c) 2026 Kei Nakayama (kexi). [MIT notice](models/LICENSE.txt). See [asset register](https://github.com/kexi/tokyo-od-game/blob/3ad0a8866616d2b89e21ceeddea43261b74e2b7a/assets/manifest.yml) entries car, car-textures, signals, signal-heads and signal-textures. The car and signal GLBs in public/models were converted from Draco with Blender. Car maps are embedded. lens_led.png, ped_stop.png and ped_go.png are original generated maps from that repository. The materials, variants, lamp control, vehicle motion and placement are adapted here.
+- [Tokyo by Yong Su](https://github.com/jeantimex/tokyo/tree/1984760653e4800adeadcb3505b1e92347415dc3) — architectural reference for distant aerial imagery and close facade detail. No code, data or images copied.
+- The WebGPU optics, plants, batcher and audio originate from norio's Koenji work and the Jiyūgaoka adaptation credited above. The folded facade, shop fronts, bronze lion study, recessed entrance, After Rain display, light sampling changes and review tools were made for Ginza. The lion is an interpretation, not a scan. No Street View or Mapillary imagery is embedded.
+
+## Pass 03 · Ginza 4-chome
+
+- Pedestrian mesh and its five embedded maps from [TOKYO OPEN DRIVE](https://github.com/kexi/tokyo-od-game/blob/3ad0a8866616d2b89e21ceeddea43261b74e2b7a/assets/manifest.yml) by Kei Nakayama (kexi), Copyright (c) 2026, [MIT license](models/LICENSE.txt). The entries human and human-textures designate original procedural assets under the repository license. The Blender re-export of [human.glb](https://github.com/kexi/tokyo-od-game/blob/3ad0a8866616d2b89e21ceeddea43261b74e2b7a/public/models/human.glb) is accompanied by new instancing, clothing, hair adjustments, accessories and choreography in src/people.ts.
+- The revised lion sculpture, 月下の庭, showroom ribbon, mural, signs, street details, planting and reconstruction geometry are original interpretations for this study. Building footprints are derived from the MLIT data credited above. Reference photographs were used for visual study only. Store names and transport symbols appear for orientation. No affiliation or endorsement is implied.
+
+## Pass 04 · Quality Consistency & Asset Refinement
+
+Pass 02 and 03 notices above document the retained source files. The former street car and human are retired. The signal housing and source masks still derive from TOKYO OPEN DRIVE. The new rounded lens, emitter array, brackets and phase controls are local work.
+
+- **CARLA Simulator (carla.org), CC BY 4.0**. [CARLA](https://carla.org/) 0.10.0 vehicles, materials and embedded maps, converted by M. K. Turkcan for [Valdrada fleet24](https://huggingface.co/datasets/mehmetkeremturkcan/valdrada/tree/efff244716ac9c33d03ff01173185077740819c8/Content/models/fleet24). Three models in public/models/cars, mercedes.glb, mini.glb and suv.glb. Runtime changes include wheel pivots, brake lamps, clear coat, glazing, mirrored steering side, plates, drivers, LOD and traffic.
+- Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, [MIT](models/walk/MS-LICENSE.txt). [Original models](https://github.com/microsoft/Microsoft-Rocketbox) by Microsoft, see Gonzalez-Franco et al. [The Rocketbox Library and the Utility of Freely Available Rigged Avatars](https://doi.org/10.3389/frvir.2020.561558). Eight bodies with clothing, skin and hair via Valdrada [rb27](https://huggingface.co/datasets/mehmetkeremturkcan/valdrada/tree/efff244716ac9c33d03ff01173185077740819c8/Content/models/peds24/rb27) and its [retained conversion notice](models/walk/NOTICE.md). We kept the body-only triangles at three levels, rebuilt atlases and weights for WebGPU and authored accessory geometry and seated poses. The photoreal CARLA / MetaHuman walkers, separate outfits, phones, bags and map layers from the rest of that dataset are excluded.
+- [100STYLE](https://www.ianxmason.com/100style/), Ian Mason, Sebastian Starke and Taku Komura, 2022, [dataset](https://zenodo.org/records/8127870), CC BY 4.0. From Valdrada's retargeted [GEN2 clips](https://huggingface.co/datasets/mehmetkeremturkcan/valdrada/tree/efff244716ac9c33d03ff01173185077740819c8/Content/models/peds24) we selected s_neutral_idle, s_neutral_walk, s_proud_walk and (for the Pass 05 comparison only) s_crowdavoidance_walk, repacked frame ranges, changed timing by distance, blended poses and adjusted hands, elbows, feet and gaze. Pass 05 street walkers use an original procedural cycle baked in the model's bind frame. The comparison room and driver seat retain earlier poses. See [upstream licensing](https://github.com/mkturkcan/valdrada/blob/main/LICENSING.md) and [acknowledgements](https://github.com/mkturkcan/valdrada/blob/main/ACKNOWLEDGEMENTS.md).
+- Keep the above attribution, source links, change descriptions and [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) with copies and adaptations of the vehicles and motion, including web distribution. The MIT license on the code does not relicense those files. Preserve individual licenses and do not imply endorsement.
+- [Granite Tile 03](https://polyhaven.com/a/granite_tile_03) by Charlotte Baglioni via [Poly Haven, CC0](https://polyhaven.com/license). Four 1k maps, with runtime projection, colour and roughness changes.
+- [Basis Universal](https://github.com/BinomialLLC/basis_universal), Binomial LLC, via Three.js, [Apache 2.0](basis/LICENSE.txt). [meshoptimizer](https://github.com/zeux/meshoptimizer), Arseny Kapoulkine, [MIT](models/MESHOPT.txt). Decoder and runtime credits supplement the existing dependency notices.
+- The portal, column courses, paper flowers, aluminium panels, station entrances and station sign illustrations are local reconstructions. Trade names, marks and vehicle designs remain those of their owners. See the original reference register for photo sources used for study. The two rejected sedan studies in evidence/pass04/iterations are renders of [Mint's Bronze Luxury Sedan](https://mint.gg/free-3d-models/bronze-luxury-sedan), [CC0](https://github.com/mintdotgg/free-3d-models).
+
+## Pass 06 · Architectural detail and organic vegetation
+
+- The reclining bronze lion and its reduced mesh were modelled for this project in Blender. The pose, chasing and wear are an interpretation of six supplied photographs. The recut stonework, street planting, branch shapes and ground cover were authored locally using the plant materials credited above.
+- Original geometry, illustrations and display design by the Ginza project under the repository MIT license. These include the [GINZA PLACE](https://ginzaplace.jp/about/) entrance, its [transparent LED lettering](https://www.nissan.co.jp/crossing/floor_guide/virtual_facade), the red open-wheel show car study, the [Mitsukoshi windows](https://www.imhds.co.jp/biz-solution/business/miad/media/ginza/g002.html), fashion forms, retail goods and [Wako timepieces](https://www.wako.co.jp/f/display/). The showroom also uses the previously credited vehicle assets. Brand names and marks remain the property of their owners.
+- Supplied photographs and architectural references informed the modelling. Only original renders are included in the new comparison. Existing notices for third-party assets, city data, motion, audio, shaders and software remain in force.
+
+## NISSAN CROSSING display car
+
+[(FREE) 1972 Datsun 240k GT](https://sketchfab.com/3d-models/free-1972-datsun-240k-gt-b2303a552b444e5b8637fdf5169b41cb) by [Karol Miklas](https://sketchfab.com/karolmiklas) (Lionsharp Studios), obtained via [Objaverse](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-058/b2303a552b444e5b8637fdf5169b41cb.glb). Original and adapted vehicle licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The Garden After Us — Ginza rescales the model, adjusts wheel contact, removes the floor, decals and duplicate coat, regroups and simplifies the geometry for two levels of detail, and adds new materials, interior and brake details, wear and broken glazing. The vehicle adaptation (models/cars/heritage.glb and its appearance in the scene) and our contributions to renders depicting it are offered under the same CC BY-SA 4.0 terms. Please retain attribution and indicate changes. Independent assets and software retain their respective licenses. Vehicle and brand marks belong to their owners. No endorsement is implied.
+
+
+Web edition — The Garden After Us
+Navigation, deployment paths and startup messages adapted for web distribution.
+Additional software notices and full license texts follow.
+
+Jiyūgaoka WebGPU study · Based on https://github.com/norio/tokyo-platform
+
+MIT License
+
+Copyright (c) 2026 norio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+three
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+ktx-parse
+
+The MIT License (MIT)
+
+Copyright (c) 2020 Don McCurdy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+gputex
+
+MIT License
+
+Copyright (c) 2026 GPUtex contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+three-mesh-bvh
+
+MIT License
+
+Copyright (c) 2018 Garrett Johnson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+zstddec
+
+The MIT License (MIT)
+
+Copyright (c) 2020 Don McCurdy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+***
+
+BSD License
+
+For Zstandard software
+
+Copyright (c) 2016-present, Yann Collet, Facebook, Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+ list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+
+ * Neither the name Facebook nor the names of its contributors may be used to
+ endorse or promote products derived from this software without specific
+ prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Asset credits
+
+## Skies and surfaces
+
+[Poly Haven](https://polyhaven.com/license) provides these assets under CC0.
+
+- [Qwantani Sunrise](https://polyhaven.com/a/qwantani_sunrise_puresky) and [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) by Greg Zaal and Jarod Guest
+- [Concrete Floor](https://polyhaven.com/a/concrete_floor) and [Forest Floor](https://polyhaven.com/a/forest_floor) by eye-candy.xyz
+- [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) by Dimitrios Savva and Rico Cilliers
+- [Asphalt 02](https://polyhaven.com/a/asphalt_02) and [Concrete Moss](https://polyhaven.com/a/concrete_moss) by Rob Tuytel
+- [Corrugated Iron](https://polyhaven.com/a/corrugated_iron) by Dimitrios Savva and Jenelle van Heerden
+- [Rusty Metal 04](https://polyhaven.com/a/rusty_metal_04) and [Gravel Stones](https://polyhaven.com/a/gravel_stones) by Amal Kumar
+
+## Poster photos and sound
+
+- [Mount Fuji](https://commons.wikimedia.org/wiki/File:0_fuji.JPG) by Shellparakeet and [Spicy miso ramen](https://commons.wikimedia.org/wiki/File:Spicy_miso_ramen.jpg) by Douglas Perkins, both CC0 via Wikimedia Commons
+- [Puddle footsteps](https://freesound.org/people/j1987/sounds/106395/) by j1987, CC0 via [SFX Free](https://sfxfree.com/sound/fs-106395-wet-puddle-boot-footsteps), edited into nine steps
+
+## WebGPU study
+
+The station engine, procedural art and local reference captures B are based on
+[norio/tokyo-platform at 7108fac](https://github.com/norio/tokyo-platform/tree/7108fac20b84eff79ce883fa3d9161f4b738f5e5).
+Copyright (c) 2026 norio. Distributed under the [MIT License](LICENSE).
+Retain this notice and the [dependency notices](public/third-party.txt) when distributing.
+The station layout, Tokyu rolling stock, wayfinding, weathering placement and two
+illumination volumes have been adapted for Jiyūgaoka. The demonstration is unofficial.
+Photographs of real trains and stations are linked for study only. No such photographs
+or user-supplied concept images were embedded in the scene.
+
+- [Three.js](https://github.com/mrdoob/three.js), [ktx-parse](https://github.com/donmccurdy/ktx-parse) and [gputex](https://github.com/verekia/gputex/blob/main/LICENSE) are MIT-licensed runtime dependencies.
+- [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) is used offline for light transport under MIT.
+- Three.js also bundles [zstddec and Zstandard](https://github.com/donmccurdy/zstddec/blob/main/LICENSE) for KTX2 decompression. The MIT and BSD notices are included with the build.

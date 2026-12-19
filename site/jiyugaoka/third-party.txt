@@ -181,8 +181,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 [Poly Haven](https://polyhaven.com/license) provides these assets under CC0.
 
-- [Kloppenheim 03 (Pure Sky)](https://polyhaven.com/a/kloppenheim_03_puresky) by Greg Zaal and Jarod Guest, CC0. The Garden After Us uses the 2K Radiance panorama for both years and both bakes.
-- Previous study only — [Qwantani Sunrise](https://polyhaven.com/a/qwantani_sunrise_puresky) and [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) by Greg Zaal and Jarod Guest
+- [Kloppenheim 03 (Pure Sky)](https://polyhaven.com/a/kloppenheim_03_puresky) by Greg Zaal and Jarod Guest, CC0. Used for the daytime sky and baked lighting.
+- [Qwantani Sunrise](https://polyhaven.com/a/qwantani_sunrise_puresky) by Greg Zaal and Jarod Guest, CC0. Used for the 2026 evening sky and baked lighting.
+- Previous study only — [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) by Greg Zaal and Jarod Guest
 - [Concrete Floor](https://polyhaven.com/a/concrete_floor) and [Forest Floor](https://polyhaven.com/a/forest_floor) by eye-candy.xyz
 - [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) by Dimitrios Savva and Rico Cilliers
 - [Asphalt 02](https://polyhaven.com/a/asphalt_02) and [Concrete Moss](https://polyhaven.com/a/concrete_moss) by Rob Tuytel

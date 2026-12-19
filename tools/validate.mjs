@@ -43,15 +43,28 @@ export function digest(list) {
 export function workCheck(key,dir) {
   const list = scan(dir)
   const expected = new Set(['index.html','LICENSE.txt',...required[key]])
+  const html = read(join(dir,'index.html'))
+  const entry = html.match(/<script [^>]*src="\.\/(assets\/index-[\w-]+\.js)"/)
+  assert(entry,'Missing entry module')
+  if (key==='jiyugaoka') {
+    // Earlier verified releases use daylight in both eras and must remain restorable.
+    const bundle=read(join(dir,entry[1]))
+    const assets=['evening.bin','qwantani_sunrise_puresky.hdr']
+    if (assets.some(file=>bundle.includes(file))) {
+      for (const file of assets) assert(bundle.includes(file),'Missing lighting reference '+file)
+      assert.match(read(join(dir,'third-party.txt')),/Qwantani Sunrise.*CC0/)
+      assert.equal(lstatSync(join(dir,'evening.bin')).size,lstatSync(join(dir,'daylight.bin')).size,'Mismatched probe grids')
+    } else {
+      for (const file of assets) expected.delete(file)
+    }
+  }
   for (const {path} of list) {
     if (expected.delete(path)) continue
     assert(/^assets\/(index|three-(core|renderer|tsl)|basis_transcoder)-[\w-]+\.(js|css|wasm)$/.test(path),'Review new asset '+path)
   }
   assert.equal(expected.size,0,'Missing '+[...expected].join(', '))
-  const html = read(join(dir,'index.html'))
   assert.match(html,/href="\.\.\/">場所を選び直す/)
   assert.match(html,/id="garden-error"/)
-  assert.match(html,/<script [^>]*src="\.\/assets\/index-[^"]+\.js"/)
   assert(!/(?:compare|review|pass\d+)\//.test(html))
   assert.match(read(join(dir,'third-party.txt')),/Copyright \(c\) 2026 norio/)
   if (key==='ginza') {

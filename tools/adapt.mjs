@@ -79,6 +79,12 @@ export function adapt(key,work) {
   if (station) {
     html = replace(html, '<div class="signature">', '<div class="signature"><div class="garden-links">'+back+
       '<a href="./third-party.txt" target="_blank" rel="noopener">クレジット ↗</a></div>')
+    // Start and restart at the gallery camera. Keep the other presets intact.
+    const layout = join(work,'src/layout.ts')
+    writeFileSync(layout,replace(read(layout),'home:[2.42,12.85,...homeDirection]','home:[2.25,-9.45,-3.06,.025]'))
+    // The 16:10 photo uses a 63° vertical field of view. Retain the responsive slope and limits.
+    const lens = '68-(camera.aspect-1)*9'
+    main = replace(main,lens,`params.has('view') && params.get('view')!=='home' ? ${lens} : 63-(camera.aspect-1.6)*9`)
     const ui = join(work,'src/ui.ts')
     writeFileSync(ui, replace(read(ui),"element('loading').classList.add('failed')",fail+"\n      element('loading').classList.add('failed')"))
   } else {

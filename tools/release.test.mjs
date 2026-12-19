@@ -2,10 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { transaction, git, read, select } from './lib.mjs'
 import { candidates } from './versions.mjs'
 import { previous, extract } from './restore.mjs'
+import { required, workCheck } from './validate.mjs'
 
 function put(dir,name,value) {
   mkdirSync(dir,{recursive:true})
@@ -29,6 +30,31 @@ function fixture(t) {
 }
 const noop=()=>{}
 const update=(k,out)=>put(out,'index.html','new-'+k)
+
+test('Evening needs both lighting assets, while older daylight releases remain restorable',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'garden-light-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const entry=join(dir,'assets')
+  const sky='qwantani_sunrise_puresky.hdr'
+  for (const file of ['LICENSE.txt',...required.jiyugaoka]) {
+    if (file===sky || file==='evening.bin') continue
+    const path=join(dir,file)
+    mkdirSync(dirname(path),{recursive:true})
+    writeFileSync(path,'sample')
+  }
+  put(dir,'third-party.txt','Copyright (c) 2026 norio\nOpenStreetMap\nQwantani Sunrise, CC0')
+  put(dir,'index.html','<a href="../">場所を選び直す</a><div data-island="1" id="garden-error"></div><script src="./assets/index-app.js"></script>')
+  const check=()=>workCheck('jiyugaoka',dir)
+  put(entry,'index-app.js','"daylight.bin"')
+  assert.doesNotThrow(check)
+  put(entry,'index-app.js',JSON.stringify(['evening.bin',sky]))
+  put(dir,'evening.bin','x')
+  assert.throws(check,/Mismatched probe grids/)
+  put(dir,'evening.bin','sample')
+  assert.throws(check,/Missing qwantani/)
+  put(dir,sky,'sky')
+  assert.doesNotThrow(check)
+})
 
 test('No new release when the remote is unchanged',t=>{
   const {repo,base}=fixture(t)

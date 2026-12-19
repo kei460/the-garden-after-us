@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { settings, targets, ancestor, remoteRefs, select, archive, operation, transaction, good, site, log, save, read } from './lib.mjs'
+import { copyFileSync, existsSync } from 'node:fs'
+import { settings, targets, ancestor, remoteRefs, select, archive, operation, transaction, good, site, log, save, read, git, local } from './lib.mjs'
 import { adapt, collect } from './adapt.mjs'
 import { workCheck, digest } from './validate.mjs'
 
@@ -38,8 +38,18 @@ operation(scope,id=>{
     assert(existsSync(join(work,'package-lock.json')))
     assert.match(read(join(work,'vite.config.ts')),/base:\s*['"]\.\/['"]/)
     adapt(k,work)
+    if (k==='jiyugaoka') {
+      // Keep the station source edits private and apply them to the temporary export only.
+      git(work,'apply','--whitespace=error',join(local,'jiyugaoka-evening.patch'))
+      const sky='qwantani_sunrise_puresky.hdr'
+      copyFileSync(join(work,'texture-sources',sky),join(work,'public',sky))
+    }
     const run=(...args)=>execFileSync('npm',args,{cwd:work,stdio:'inherit'})
     run('ci','--no-audit','--no-fund')
+    if (k==='jiyugaoka') {
+      execFileSync(process.execPath,['scripts/bake.mjs'],{cwd:work,stdio:'inherit'})
+      assert(existsSync(join(work,'public/evening.bin')),'Evening lighting bake failed')
+    }
     run('run','build')
     collect(k,work,out)
   },stage=>{

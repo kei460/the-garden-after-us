@@ -18,66 +18,104 @@
   <meta property="og:image:alt" content="2026年の自由が丘駅と2126年の銀座四丁目交差点">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./media/sprig.svg">
+  <link rel="preload" as="font" href="./media/cormorant-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./media/cormorant-italic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./garden.css">
   <script defer src="./garden.js"></script>
 </head>
 <body>
-  <header>
-    <img class="sprig" width="120" height="56" src="./media/branch.svg" alt="">
-    <h1 lang="en">The Garden After Us</h1>
-    <p>人間が去ったあと、街は庭になる。</p>
+  <header id="top" class="hero">
+    <picture class="poster">
+      <source media="(max-aspect-ratio: 4/5)" srcset="./media/garden-poster-portrait.webp">
+      <img alt="" fetchpriority="high" src="./media/garden-poster.webp" width="1920" height="1080">
+    </picture>
+    <video muted playsinline loop preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <div class="masthead">
+      <img class="sprig" width="120" height="56" src="./media/branch.svg" alt="">
+      <nav aria-label="作品の案内">
+        <button aria-controls="about" aria-haspopup="dialog">この作品について</button>
+        <button aria-controls="controls" aria-haspopup="dialog">操作方法</button>
+      </nav>
+    </div>
+    <div class="title">
+      <h1 lang="en">The Garden <i>After Us</i></h1>
+      <p>人間が去ったあと、<wbr>街は庭になる。</p>
+    </div>
+    <div class="hero-foot">
+      <a class="choose" href="#locations">場所を選ぶ <svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 0v22m-7-7 7 7 7-7"/></svg></a>
+      <div class="player">
+        <span class="place">自由が丘駅</span>
+        <span class="year">2026</span>
+        <button class="play" type="button" aria-label="背景動画を再生" hidden>
+          <svg viewBox="0 0 20 22" aria-hidden="true">
+            <path class="start" d="M3 1.5 19 11 3 20.5Z"/>
+            <path class="pause" d="M4 2h3v18H4zm9 0h3v18h-3z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
-  <main aria-label="場所を選ぶ">
-    <article>
-      <a class="visit" href="./jiyugaoka/" aria-label="自由が丘駅を探索する">
-        <div class="scene">
-          <img src="./media/jiyugaoka-2026.webp" width="1440" height="900" fetchpriority="high" alt="自由が丘駅の東横線ホーム">
-          <img src="./media/jiyugaoka-2126.webp" class="later" width="1440" height="900" fetchpriority="low" decoding="async" alt="">
-          <span class="date" aria-hidden="true"><span>2026</span><span>2126</span></span>
+  <main id="locations" class="gallery" aria-labelledby="locations-title" tabindex="-1">
+    <div class="gallery-heading">
+      <h2 id="locations-title" lang="en">Locations</h2>
+      <p class="mouse-hint">写真にカーソルを重ねると、100年後の風景に変わります。</p>
+      <p class="touch-hint">写真の年をタップすると、風景が変わります。</p>
+    </div>
+    <div class="locations">
+      <article>
+        <a class="visit" href="./jiyugaoka/" aria-label="自由が丘駅を探索する">
+          <div class="scene">
+            <img src="./media/jiyugaoka-2026.webp" width="1440" height="900" decoding="async" fetchpriority="low" alt="自由が丘駅の東横線ホーム">
+            <img src="./media/jiyugaoka-2126.webp" class="later" width="1440" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="">
+            <span class="date" aria-hidden="true"><span>2026</span><span>2126</span></span>
+          </div>
+          <div class="caption">
+            <h3><span lang="en">Jiyūgaoka</span>自由が丘駅</h3>
+            <span class="enter">探索する<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
+          </div>
+        </a>
+        <div class="switch" role="group" aria-label="自由が丘駅のプレビュー">
+          <button aria-pressed="true">2026</button><button aria-pressed="false">2126</button>
         </div>
-        <div class="caption">
-          <h2><span lang="en">Jiyūgaoka</span>自由が丘駅</h2>
-          <span class="enter">探索する<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
+      </article>
+      <article>
+        <a class="visit" href="./ginza/" aria-label="銀座四丁目交差点を探索する">
+          <div class="scene">
+            <img src="./media/ginza-2026.webp" width="1440" height="900" decoding="async" fetchpriority="low" alt="銀座四丁目交差点と和光の時計塔">
+            <img src="./media/ginza-2126.webp" class="later" width="1440" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="">
+            <span class="date" aria-hidden="true"><span>2026</span><span>2126</span></span>
+          </div>
+          <div class="caption">
+            <h3><span lang="en">Ginza</span>銀座四丁目交差点</h3>
+            <span class="enter">探索する<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
+          </div>
+        </a>
+        <div class="switch" role="group" aria-label="銀座四丁目交差点のプレビュー">
+          <button aria-pressed="true">2026</button><button aria-pressed="false">2126</button>
         </div>
-      </a>
-      <div class="switch" role="group" aria-label="自由が丘駅のプレビュー">
-        <button aria-pressed="true">2026</button><button aria-pressed="false">2126</button>
-      </div>
-    </article>
-    <article>
-      <a class="visit" href="./ginza/" aria-label="銀座四丁目交差点を探索する">
-        <div class="scene">
-          <img src="./media/ginza-2026.webp" width="1440" height="900" fetchpriority="high" alt="銀座四丁目交差点と和光の時計塔">
-          <img src="./media/ginza-2126.webp" class="later" width="1440" height="900" fetchpriority="low" decoding="async" alt="">
-          <span class="date" aria-hidden="true"><span>2026</span><span>2126</span></span>
-        </div>
-        <div class="caption">
-          <h2><span lang="en">Ginza</span>銀座四丁目交差点</h2>
-          <span class="enter">探索する<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
-        </div>
-      </a>
-      <div class="switch" role="group" aria-label="銀座四丁目交差点のプレビュー">
-        <button aria-pressed="true">2026</button><button aria-pressed="false">2126</button>
-      </div>
-    </article>
+      </article>
+    </div>
   </main>
   <footer>
-    <button aria-controls="about" aria-haspopup="dialog">この作品について</button>
-    <button aria-controls="controls" aria-haspopup="dialog">操作方法</button>
+    <i lang="en">The Garden After Us</i>
     <button aria-controls="credits" aria-haspopup="dialog">クレジット</button>
+    <noscript><a href="./jiyugaoka/third-party.txt">自由が丘駅の出典</a>　<a href="./ginza/CREDITS.txt">銀座の出典</a></noscript>
+    <a href="#top">ページ上部へ <svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 24V2M1 9l7-7 7 7"/></svg></a>
   </footer>
   <dialog id="about" aria-labelledby="about-title">
     <form method="dialog"><button aria-label="閉じる">×</button></form>
     <h2 id="about-title">この作品について</h2>
     <p>いつものホームに、電車が来なくなったら。信号を待つ人のいない交差点に、どんな木が育つだろう。</p>
+    <p>冒頭の映像では、夕暮れの車窓を蔦が覆い、銀座の時計に差す光がふたたび車窓へ戻ります。</p>
     <p>自由が丘駅と銀座四丁目交差点を歩きながら、同じ場所で100年先の景色に切り替えられます。足もとの小さな草や、遠くの屋根にも目を向けてみてください。</p>
     <p>街並みは実在の場所をもとに再構成しています。2126年の風景は想像で描いたものです。</p>
   </dialog>
   <dialog id="controls" aria-labelledby="controls-title">
     <form method="dialog"><button aria-label="閉じる">×</button></form>
     <h2 id="controls-title">操作方法</h2>
+    <p>冒頭の映像は右下のボタンで一時停止・再生できます。「場所を選ぶ」でいつでも作品の一覧へ移れます。</p>
     <p>写真にマウスを重ねるか、Tabキーで選ぶと100年後の景色に変わります。タッチ画面では写真の年を選べます。</p>
-    <p>写真を開くと2026年から始まります。探索にはWebGPU対応のPCブラウザとキーボード、マウスをおすすめします。</p>
+    <p>写真の年代はプレビュー用です。どちらの年を選んでも、探索は2026年から始まります。探索にはWebGPU対応のPCブラウザとキーボード、マウスをおすすめします。</p>
     <dl>
       <dt>共通</dt><dd>WASDで歩き、Tで年代を切り替えます。矢印キーで視点、Mで音を切り替えます。</dd>
       <dt>自由が丘</dt><dd>画面をクリックしてマウスで見回し、Escで解除。階段前でEを押すか、左下の番線を選ぶと向かいのホームへ移れます。</dd>
@@ -91,6 +129,7 @@
     <ul>
       <li><a href="./jiyugaoka/third-party.txt" target="_blank" rel="noopener">自由が丘駅の素材とライセンス ↗</a></li>
       <li><a href="./ginza/CREDITS.txt" target="_blank" rel="noopener">銀座の素材とライセンス ↗</a></li>
+      <li><a href="./media/cormorant-license.txt" target="_blank" rel="noopener">Cormorant Garamond のライセンス ↗</a></li>
     </ul>
   </dialog>
 </body>

@@ -2,11 +2,16 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { join, dirname, resolve, relative } from 'node:path'
 import { readdirSync, readFileSync, lstatSync, existsSync } from 'node:fs'
-import { site, keys, read, json, root, url } from './lib.mjs'
+import { site, keys, read, json, root, url, git } from './lib.mjs'
 
 export const required = json(join(root,'tools/required.json'))
 const front = ['index.html','garden.js','garden.css','media/share.jpg','media/branch.svg','media/sprig.svg',
   ...keys.flatMap(k=>[2026,2126].map(y=>'media/'+k+'-'+y+'.webp'))]
+const film = [
+  'media/garden-loop.mp4', 'media/garden-loop-portrait.mp4',
+  'media/garden-poster.webp', 'media/garden-poster-portrait.webp',
+  'media/cormorant-normal.woff2', 'media/cormorant-italic.woff2', 'media/cormorant-license.txt'
+]
 const unsafe = /(?:\/Users\/|\/private\/var\/|localhost|127\.0\.0\.1|file:\/\/[/a-z]|sourceMappingURL|github\.com\/kei460\/|codex\/|gh[pousr]_[\w]{30,}|github_pat_[\w]+|BEGIN [A-Z ]*PRIVATE KEY|https?:\/\/[^/\s]+:[^/\s]+@)/i
 
 export function scan(dir) {
@@ -15,6 +20,10 @@ export function scan(dir) {
     for (const name of readdirSync(join(dir,prefix)).sort()) {
       const path = join(prefix,name)
       const s = lstatSync(join(dir,path))
+      // Finder can create this ignored file while the local gallery is open.
+      // Staged sites and tracked files must always pass the full check.
+      if (dir === site && path === '.DS_Store' && s.isFile() &&
+          git(root,'ls-files','--others','--ignored','--exclude-standard','--','site/.DS_Store')) continue
       assert(!s.isSymbolicLink() && !name.startsWith('.'),'Hidden file or symlink '+path)
       if (s.isDirectory()) { visit(path); continue }
       assert(s.isFile() && s.size>0 && s.size<=100*1024**2,'Invalid file size '+path)
@@ -77,12 +86,17 @@ export function workCheck(key,dir) {
   }
   return list
 }
+export function checkFront(html, paths) {
+  // A site restored from before the film has just the original gallery.
+  const expected = /<video\b/i.test(html) ? [...front,...film] : [...front]
+  assert.deepEqual([...paths].sort(),expected.sort())
+}
 export function validate(dir=site) {
   for (const key of keys) workCheck(key,join(dir,key))
   const files = scan(dir)
   const top = files.filter(f=>!keys.includes(f.path.split('/')[0]))
-  assert.deepEqual(top.map(f=>f.path).sort(),front.slice().sort())
   const html = read(join(dir,'index.html'))
+  checkFront(html,top.map(f=>f.path))
   for (const k of keys) assert(html.includes('href="./'+k+'/"'))
   assert(html.includes(url+'media/share.jpg'))
   const bytes = files.reduce((n,f)=>n+f.size,0)

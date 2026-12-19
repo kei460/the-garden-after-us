@@ -1,5 +1,7 @@
 import { createServer } from 'node:http'
-import { readFile, realpath, stat } from 'node:fs/promises'
+import { createReadStream } from 'node:fs'
+import { realpath, stat } from 'node:fs/promises'
+import { pipeline } from 'node:stream/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -10,8 +12,19 @@ const types = {
   html:'text/html', js:'text/javascript', css:'text/css', json:'application/json',
   svg:'image/svg+xml', webp:'image/webp', jpg:'image/jpeg', png:'image/png', avif:'image/avif',
   txt:'text/plain', wasm:'application/wasm', glb:'model/gltf-binary', ktx2:'image/ktx2',
-  mp3:'audio/mpeg', wav:'audio/wav', ogg:'audio/ogg', m4a:'audio/mp4', woff2:'font/woff2'
+  mp3:'audio/mpeg', wav:'audio/wav', ogg:'audio/ogg', m4a:'audio/mp4', mp4:'video/mp4', woff2:'font/woff2'
 }
+
+// A media player may probe just the first bytes, then seek within the file.
+function byteRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(header.trim())
+  if (!match || (!match[1] && !match[2])) return null
+  const [, first, last] = match
+  const start = first ? Number(first) : Math.max(0, size - Number(last))
+  const end = first && last ? Math.min(size - 1, Number(last)) : size - 1
+  return start <= end ? {start, end} : null
+}
+
 createServer(async (req, res) => {
   const redirect = location => res.writeHead(302, {location}).end()
   try {
@@ -23,12 +36,31 @@ createServer(async (req, res) => {
     if (tail.split('/').some(s => s.startsWith('.'))) throw Error()
     const target = await realpath(path.join(root, tail, name.endsWith('/') ? 'index.html' : ''))
     if (!target.startsWith(root + path.sep)) throw Error()
-    if ((await stat(target)).isDirectory()) return redirect(url.pathname + '/' + url.search)
-    const bytes = await readFile(target)
+    const file = await stat(target)
+    if (file.isDirectory()) return redirect(url.pathname + '/' + url.search)
+    if (!file.isFile()) throw Error()
+    const {size} = file
     const mime = types[path.extname(target).slice(1)] || 'application/octet-stream'
-    res.writeHead(200, {'Content-Type': mime + (mime.startsWith('text/') ? '; charset=utf-8' : ''), 'Content-Length':bytes.length, 'Cache-Control':'no-store'})
-    res.end(req.method === 'HEAD' ? undefined : bytes)
+    const headers = {
+      'Content-Type': mime + (mime.startsWith('text/') ? '; charset=utf-8' : ''),
+      'Accept-Ranges':'bytes', 'Cache-Control':'no-store', 'Content-Length':size
+    }
+    let range
+    if (req.headers.range && req.method === 'GET') {
+      range = byteRange(req.headers.range, size)
+      if (!range) {
+        res.writeHead(416, {...headers, 'Content-Range':'bytes */' + size, 'Content-Length':0}).end()
+        return
+      }
+      headers['Content-Length'] = range.end - range.start + 1
+      headers['Content-Range'] = 'bytes ' + range.start + '-' + range.end + '/' + size
+    }
+    res.writeHead(range ? 206 : 200, headers)
+    if (req.method === 'HEAD') return res.end()
+    await pipeline(createReadStream(target,range),res)
   } catch {
-    res.writeHead(404).end('Not found')
+    if (!res.headersSent) res.writeHead(404).end('Not found')
   }
-}).listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port + base))
+}).listen(port, '127.0.0.1', function () {
+  console.log('http://127.0.0.1:' + this.address().port + base)
+})

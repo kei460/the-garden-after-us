@@ -71,6 +71,40 @@ body.locked .garden-links,body.ready #garden-loading{display:none}
 </script>
 `
 
+function stationEntrance(work,main) {
+  // Keep the studs and both parts of the inner rib parallel to the tracks.
+  // The cross-platform strips at the stair landings stay in place.
+  const deck = join(work,'src/deck.ts')
+  let paving = replace(read(deck),/^[ \t]*\/\/ Step towards the door[^\n]*\n[ \t]*const recess=[^\n]+\n/m,'')
+  for (const x of ['3.18','2.997','2.992']) {
+    paving = replace(paving,'('+x+'+recess)*sign',x+'*sign')
+  }
+  writeFileSync(deck,paving)
+
+  const layout = join(work,'src/layout.ts')
+  writeFileSync(layout,replace(read(layout),'home:[2.42,12.85,...homeDirection]','home:[2.25,-9.45,-Math.PI,0]'))
+  const walk = join(work,'src/walk.ts')
+  let motion = replace(read(walk),'const [x,z,yaw,pitch]=Object.hasOwn(studyViews,name)?studyViews[name]:studyViews.home',
+    'const view=Object.hasOwn(studyViews,name)?studyViews[name]:studyViews.home\nconst [x,z,yaw,pitch]=view')
+  motion = replace(motion,'  return (dt:number,t:number)=>{',`  function frameHome(){
+    if(view!==studyViews.home)return
+    // Screen x = 2/3 corresponds to +1/3 in normalized device coordinates.
+    // Reframe on resize only while the visitor is still at the starting view.
+    const atHome=pos.x===start.x && pos.y===start.z && aim===start.yaw && tilt===start.pitch
+    start.yaw=studyViews.home[2]+Math.atan(1/(3*camera.projectionMatrix.elements[0]))
+    if(atHome)yaw=aim=start.yaw
+  }
+  function walk(dt:number,t:number){`)
+  motion = replace(motion,'    return weight\n  }','    return weight\n  }\n  return {walk,frameHome}')
+  writeFileSync(walk,motion)
+
+  // Use the final projection, including portrait framing and any lens override.
+  main = replace(main,'const walk=walker(','const {walk,frameHome}=walker(')
+  main = replace(main,'camera.updateProjectionMatrix()','camera.updateProjectionMatrix()\n    frameHome()')
+  const lens = '68-(camera.aspect-1)*9'
+  return replace(main,lens,`params.has('view') && params.get('view')!=='home' ? ${lens} : 63-(camera.aspect-1.6)*9`)
+}
+
 export function adapt(key,work) {
   const station = key==='jiyugaoka'
   const credits = station ? 'third-party.txt' : 'CREDITS.txt'
@@ -79,12 +113,7 @@ export function adapt(key,work) {
   if (station) {
     html = replace(html, '<div class="signature">', '<div class="signature"><div class="garden-links">'+back+
       '<a href="./third-party.txt" target="_blank" rel="noopener">クレジット ↗</a></div>')
-    // Start and restart at the gallery camera. Keep the other presets intact.
-    const layout = join(work,'src/layout.ts')
-    writeFileSync(layout,replace(read(layout),'home:[2.42,12.85,...homeDirection]','home:[2.25,-9.45,-3.06,.025]'))
-    // The 16:10 photo uses a 63° vertical field of view. Retain the responsive slope and limits.
-    const lens = '68-(camera.aspect-1)*9'
-    main = replace(main,lens,`params.has('view') && params.get('view')!=='home' ? ${lens} : 63-(camera.aspect-1.6)*9`)
+    main = stationEntrance(work,main)
     const ui = join(work,'src/ui.ts')
     writeFileSync(ui, replace(read(ui),"element('loading').classList.add('failed')",fail+"\n      element('loading').classList.add('failed')"))
   } else {

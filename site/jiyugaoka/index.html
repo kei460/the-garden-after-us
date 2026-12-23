@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#192620">
-  <link rel="icon" type="image/svg+xml" href="./sprig.svg">
+  <link rel="icon" type="image/svg+xml" href="./sprig.svg?v=branch">
   <title>JIYŪGAOKA — The Garden After Us</title>
 <meta name="description" content="自由が丘駅の2026年と2126年を歩く、WebGPUによる3D作品。">
 <meta property="og:title" content="自由が丘駅 — The Garden After Us">
@@ -20,11 +20,6 @@
   <canvas tabindex="0"></canvas>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
-      <symbol id="sprig" viewBox="0 0 52 60">
-        <path d="M9 55Q29 38 32 14M18 46Q2 37 6 22Q20 30 18 46ZM24 37Q35 22 47 26Q42 38 24 37ZM31 22Q26 9 38 3Q39 13 31 22Z"/>
-        <path d="M19 46Q28 42 36 49Q26 54 19 46ZM21 32Q12 25 17 12Q25 19 21 32Z"/>
-        <circle cx="11" cy="13" r="1.6" fill="currentColor" stroke="none"/>
-      </symbol>
       <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
       <symbol id="adjust" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
       <symbol id="hide" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.4Q16 3 22 12q-1.3 2.4-3.5 4.2M6 7Q3.7 9 2 12q5.5 9 14.1 6M9.3 9.3a3.8 3.8 0 0 0 5.4 5.4"/></symbol>
@@ -41,9 +36,10 @@
   </div>
   <main id="hud">
     <header>
-      <div class="signature"><div class="garden-links"><a class="places" href="../">場所を選び直す</a><a href="./third-party.txt" target="_blank" rel="noopener">クレジット ↗</a></div>
-        <svg class="leaf"><use href="#sprig"/></svg>
-        <div><h1 class="title">JIYŪGAOKA</h1><div class="subtitle">The Garden After Us</div></div>
+      <div class="signature">
+        <span class="garden-branch" aria-hidden="true"></span>
+        <div><h1 class="title">JIYŪGAOKA</h1><div class="subtitle" lang="en">The Garden After Us</div></div>
+        <div class="garden-links"><a class="places" href="../">場所を選び直す</a></div>
       </div>
       <div class="years glass" role="group" aria-label="時代 / Year">
         <button data-year="2026" aria-keyshortcuts="T">2026</button>
@@ -111,7 +107,7 @@
     </dl>
   </div>
 <div id="fade"></div>
-<style>.places,.garden-links a{color:inherit;pointer-events:auto;text-underline-offset:4px;-webkit-text-decoration:underline #fff9;text-decoration:underline #fff9}.garden-links{letter-spacing:.06em;align-items:center;gap:20px;font:12px/1.7 system-ui;display:flex}.signature{position:relative}.signature .garden-links{white-space:nowrap;padding-top:10px;position:absolute;top:100%;left:0}.garden-links a,.places{text-shadow:0 1px 4px #0a1816,0 1px 9px #071715;padding-block:7px}body.locked .garden-links,body.ready #garden-loading{display:none}#garden-loading{text-align:center;z-index:7;width:100%;font:13px system-ui;position:fixed;top:calc(50% + 118px);left:0}#garden-error{z-index:100;color:#f3f2ec;text-align:center;background:#192a22;place-content:center;padding:26px;font:15px/1.9 system-ui;display:grid;position:fixed;inset:0}#garden-error[hidden]{display:none}#garden-error h1{letter-spacing:.035em;font:30px/1.25 Georgia,serif}#garden-error p{text-wrap:pretty;max-width:30em;margin:1em auto}#garden-error .garden-links{justify-content:center;margin-top:1em;font-size:14px}@media (width<=700px){.signature .garden-links{gap:14px;padding-top:3px;font-size:11px}body.ginza small{letter-spacing:.09em;font-size:10px;line-height:2}body.ginza nav{top:calc(4.25vh + 64px)}body.ginza section{max-width:49vw}body.ginza select{min-width:0}body.ginza footer{max-width:49vw;padding-bottom:3.5vh;line-height:1.4}body.ginza footer span{white-space:normal;margin:0;font-size:10px}}@media (height<=300px){#garden-loading{top:auto;bottom:3vh}}</style>
+<style>.places,.garden-links a{color:inherit;pointer-events:auto;text-underline-offset:4px;-webkit-text-decoration:underline #fff9;text-decoration:underline #fff9}.garden-links{letter-spacing:.06em;align-items:center;gap:20px;font:12px/1.7 system-ui;display:flex}body.ginza{--edge:clamp(22px,3.3vw,72px)}body.ginza header{padding-top:calc(var(--edge)*.79 + env(safe-area-inset-top));padding-left:calc(var(--edge) + env(safe-area-inset-left));text-shadow:none}header .signature{white-space:nowrap;color:#fffdf1;filter:drop-shadow(0 1px 5px #09140cb3);align-items:center;gap:13px;width:max-content;min-height:54px;display:flex;position:relative}.signature .garden-branch{aspect-ratio:120/56;filter:brightness(0)invert();background:url("data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2056'%20fill='none'%20stroke='%2326362f'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cdefs%3e%3cg%20id='leaf'%3e%3cpath%20fill='%2326362f'%20fill-opacity='.07'%20d='M0%200C7-8%2017-5%2029%200%2016%201%2010%208%200%200Z'/%3e%3cpath%20d='M0%200Q12-1%2027%200'%20stroke-width='.8'/%3e%3cpath%20d='M1%200Q11-5%2026%200M2%200Q11%205%2024%200M1%200Q9-3%2025%200M2%200Q11%203%2022%200'%20stroke-width='.46'/%3e%3c/g%3e%3c/defs%3e%3cpath%20d='M3%2054Q38%2030%2089%2020M33%2037Q39%2034%2042%2028M44%2032Q48%2031%2053%2033M62%2026Q66%2025%2070%2019M66%2025Q70%2024%2075%2026'/%3e%3cuse%20href='%23leaf'%20transform='translate(41%2030)%20rotate(-51)%20scale(1%20.95)'/%3e%3cuse%20href='%23leaf'%20transform='translate(52%2033)%20rotate(17)%20scale(.97%201)'/%3e%3cuse%20href='%23leaf'%20transform='translate(69%2020)%20rotate(-37)%20scale(.96%20.95)'/%3e%3cuse%20href='%23leaf'%20transform='translate(74%2026)%20rotate(26)%20scale(.94%20.98)'/%3e%3cuse%20href='%23leaf'%20transform='translate(87%2020)%20rotate(-7)%20scale(1.03%20.86)'/%3e%3c/svg%3e") 50%/contain no-repeat;width:clamp(72px,5.6vw,104px)}.signature .title,.signature .subtitle{font-family:Times New Roman,Yu Mincho,serif;font-weight:400;line-height:1.1}.signature .title{letter-spacing:.149em;margin:0;font-size:clamp(23px,2.03vw,37px)}.signature .subtitle{letter-spacing:.068em;color:#f2f0dd;margin-top:5px;font-size:clamp(14px,1.17vw,22px);font-style:italic}.signature .garden-links{padding-top:10px;position:absolute;top:100%;left:0}.signature .places{letter-spacing:inherit}.signature .places:hover{text-decoration-color:currentColor}.garden-links a,.places{text-shadow:0 1px 4px #0a1816,0 1px 9px #071715;padding-block:7px}body.locked .garden-links,body.ready #garden-loading{display:none}#garden-loading{text-align:center;z-index:7;width:100%;font:13px system-ui;position:fixed;top:calc(50% + 118px);left:0}#garden-error{z-index:100;color:#f3f2ec;text-align:center;background:#192a22;place-content:center;padding:26px;font:15px/1.9 system-ui;display:grid;position:fixed;inset:0}#garden-error[hidden]{display:none}#garden-error h1{letter-spacing:.035em;font:30px/1.25 Georgia,serif}#garden-error p{text-wrap:pretty;max-width:30em;margin:1em auto}#garden-error .garden-links{justify-content:center;margin-top:1em;font-size:14px}@media (width<=790px),(height<=530px){body.ginza{--edge:17px}header .signature{gap:7px;min-height:44px}.signature .garden-branch{width:54px}.signature .title{letter-spacing:.1em;font-size:18px}.signature .subtitle{margin-top:3px;font-size:13px}.signature .garden-links{padding-top:3px;font-size:11px}}@media (width<=700px){body.ginza nav{top:calc(var(--edge)*.79 + env(safe-area-inset-top) + 90px);left:calc(var(--edge) + env(safe-area-inset-left));right:auto}body.ginza section{max-width:49vw}body.ginza select{min-width:0}body.ginza footer{max-width:49vw;padding-bottom:3.5vh;line-height:1.4}body.ginza footer span{white-space:normal;margin:0;font-size:10px}}@media (width<=375px){body.ginza{--edge:10px}.signature .garden-branch{width:44px}}@media (width<=355px){.signature .title{font-size:16px}.signature .subtitle{font-size:12px}}@media (height<=300px){#garden-loading{top:auto;bottom:3vh}}</style>
 <div id="garden-loading"><a class="places" href="../">場所を選び直す</a></div>
 <div id="garden-error" role="alert" lang="ja" hidden>
   <div>

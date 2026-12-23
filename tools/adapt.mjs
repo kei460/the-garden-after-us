@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { writeFileSync, copyFileSync, cpSync, readdirSync, mkdirSync } from 'node:fs'
-import { read, url } from './lib.mjs'
+import { read, site, url } from './lib.mjs'
 
 function replace(text, pattern, replacement) {
   const out = text.replace(pattern,replacement)
@@ -10,6 +10,11 @@ function replace(text, pattern, replacement) {
 }
 
 const back = '<a class="places" href="../">場所を選び直す</a>'
+const signature = key => `<div class="signature">
+        <span class="garden-branch" aria-hidden="true"></span>
+        <div><h1 class="title">${key==='jiyugaoka'?'JIYŪGAOKA':'GINZA'}</h1><div class="subtitle" lang="en">The Garden After Us</div></div>
+        <div class="garden-links">${back}</div>
+      </div>`
 const creditFile = {jiyugaoka:'third-party.txt',ginza:'CREDITS.txt'}
 // Both the homepage and the works link directly to these notices.
 const attribution = {
@@ -29,8 +34,16 @@ const integration = (key,credits) =>  `
 <style>
 .places,.garden-links a{color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#fff9}
 .garden-links{display:flex;gap:20px;align-items:center;font:12px/1.7 system-ui;letter-spacing:.06em}
-.signature{position:relative}
-.signature .garden-links{position:absolute;top:100%;left:0;padding-top:10px;white-space:nowrap}
+body.ginza{--edge:clamp(22px,3.3vw,72px)}
+body.ginza header{padding-top:calc(var(--edge)*.79 + env(safe-area-inset-top));padding-left:calc(var(--edge) + env(safe-area-inset-left));text-shadow:none}
+header .signature{display:flex;position:relative;align-items:center;gap:13px;width:max-content;min-height:54px;white-space:nowrap;color:#fffdf1;filter:drop-shadow(0 1px 5px #09140cb3)}
+.signature .garden-branch{width:clamp(72px,5.6vw,104px);aspect-ratio:120/56;background:url('./src/branch.svg?inline') center/contain no-repeat;filter:brightness(0) invert(1)}
+.signature .title,.signature .subtitle{font-family:'Times New Roman','Yu Mincho',serif;font-weight:400;line-height:1.1}
+.signature .title{margin:0;letter-spacing:.149em;font-size:clamp(23px,2.03vw,37px)}
+.signature .subtitle{letter-spacing:.068em;font-size:clamp(14px,1.17vw,22px);font-style:italic;margin-top:5px;color:#f2f0dd}
+.signature .garden-links{position:absolute;top:100%;left:0;padding-top:10px}
+.signature .places{letter-spacing:inherit}
+.signature .places:hover{text-decoration-color:currentColor}
 .garden-links a,.places{padding-block:7px;text-shadow:0 1px 4px #0a1816,0 1px 9px #071715}
 body.locked .garden-links,body.ready #garden-loading{display:none}
 #garden-loading{position:fixed;left:0;top:calc(50% + 118px);width:100%;text-align:center;font:13px system-ui;z-index:7}
@@ -39,14 +52,28 @@ body.locked .garden-links,body.ready #garden-loading{display:none}
 #garden-error h1{font:normal 30px/1.25 Georgia,serif;letter-spacing:.035em}
 #garden-error p{max-width:30em;margin:1em auto;text-wrap:pretty}
 #garden-error .garden-links{justify-content:center;font-size:14px;margin-top:1em}
+@media(max-width:790px),(max-height:530px){
+  body.ginza{--edge:17px}
+  header .signature{gap:7px;min-height:44px}
+  .signature .garden-branch{width:54px}
+  .signature .title{font-size:18px;letter-spacing:.1em}
+  .signature .subtitle{font-size:13px;margin-top:3px}
+  .signature .garden-links{padding-top:3px;font-size:11px}
+}
 @media(max-width:700px){
-  .signature .garden-links{gap:14px;padding-top:3px;font-size:11px}
-  body.ginza small{letter-spacing:.09em;font-size:10px;line-height:2}
-  body.ginza nav{top:calc(4.25vh + 64px)}
+  body.ginza nav{top:calc(var(--edge)*.79 + env(safe-area-inset-top) + 90px);left:calc(var(--edge) + env(safe-area-inset-left));right:auto}
   body.ginza section{max-width:49vw}
   body.ginza select{min-width:0}
   body.ginza footer{max-width:49vw;line-height:1.4;padding-bottom:3.5vh}
   body.ginza footer span{margin:0;font-size:10px;white-space:normal}
+}
+@media(max-width:375px){
+  body.ginza{--edge:10px}
+  .signature .garden-branch{width:44px}
+}
+@media(max-width:355px){
+  .signature .title{font-size:16px}
+  .signature .subtitle{font-size:12px}
 }
 @media(max-height:300px){#garden-loading{top:auto;bottom:3vh}}
 </style>
@@ -124,14 +151,16 @@ export function adapt(key,work) {
   const credits = creditFile[key]
   const index = join(work,'index.html'), src = join(work,'src/main.ts')
   let html = read(index), main = read(src)
+  html = replace(html,'sprig.svg"','sprig.svg?v=branch"')
+  copyFileSync(join(site,'media/sprig.svg'),join(work,'public/sprig.svg'))
   if (station) {
-    html = replace(html, '<div class="signature">', '<div class="signature"><div class="garden-links">'+back+
-      '<a href="./third-party.txt" target="_blank" rel="noopener">クレジット ↗</a></div>')
+    html = replace(html, / *<symbol id="sprig"[^>]*>[\s\S]*?<\/symbol>\n/, '')
+    html = replace(html, /<div class="signature">[\s\S]*?<\/div>(?=\s*<div class="years )/, signature(key))
     main = stationEntrance(work,main)
     const ui = join(work,'src/ui.ts')
     writeFileSync(ui, replace(read(ui),"element('loading').classList.add('failed')",fail+"\n      element('loading').classList.add('failed')"))
   } else {
-    html = replace(html, /<a href="\.\/pass\d+\/"[^>]*>比較<\/a>/,back).replace('>Credits</a>','>クレジット ↗</a>')
+    html = replace(html, /<header>The Garden After Us<small>GINZA[^\n]*?<\/small><\/header>/, '<header>'+signature(key)+'</header>')
     main = replace(main,/^ *if\(params\.has\(['"](?:studio|gait)['"]\)\)return .*$/gm,'')
     main = replace(main,/^ *if\(!\('gpu' in navigator\)\).*$/m,'')
     main = replace(main,/renderer\.onDeviceLost=.*$/m,'renderer.onDeviceLost=()=>{'+fail+'}')

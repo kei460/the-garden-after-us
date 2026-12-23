@@ -36,7 +36,8 @@ export function scan(dir) {
         if (name.endsWith('.html')) {
           for (const [,ref] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
             if (/^(#|https:)/.test(ref) || ref==='../') continue
-            assert(!ref.startsWith('/') && existsSync(resolve(dir,dirname(path),ref)),'Bad URL '+path+' '+ref)
+            const file = ref.split(/[?#]/,1)[0]
+            assert(file && !file.startsWith('/') && existsSync(resolve(dir,dirname(path),file)),'Bad URL '+path+' '+ref)
           }
         }
       }

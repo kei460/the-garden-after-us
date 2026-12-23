@@ -31,6 +31,15 @@ test('Hidden files are still rejected in staged site directories', t => {
   assert.throws(() => scan(dir),/Hidden file/)
 })
 
+test('A versioned favicon still requires the referenced SVG', t => {
+  const dir = mkdtempSync(join(tmpdir(),'garden-icon-'))
+  t.after(() => rmSync(dir,{recursive:true,force:true}))
+  writeFileSync(join(dir,'index.html'),'<link rel="icon" href="./sprig.svg?v=branch">')
+  assert.throws(() => scan(dir),/Bad URL/)
+  writeFileSync(join(dir,'sprig.svg'),'<svg xmlns="http://www.w3.org/2000/svg"/>')
+  assert.equal(scan(dir).length,2)
+})
+
 test('Local preview serves MP4 content, metadata, byte ranges and unsatisfiable requests', {timeout:15000}, async t => {
   const dir = mkdtempSync(join(tmpdir(),'garden-media-'))
   const data = Buffer.from('0123456789')

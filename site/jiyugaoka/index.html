@@ -10,11 +10,11 @@
 <meta property="og:title" content="自由が丘駅 — The Garden After Us">
 <meta property="og:url" content="https://kei460.github.io/the-garden-after-us/jiyugaoka/">
 <meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
-  <script type="module" crossorigin src="./assets/index-d6XcwLhZ.js"></script>
+  <script type="module" crossorigin src="./assets/index-BBkzMKXS.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-core-DakpBChK.js">
   <link rel="modulepreload" crossorigin href="./assets/three-tsl-Bn-U-jjm.js">
   <link rel="modulepreload" crossorigin href="./assets/three-renderer-D_YN5V6J.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-D3edzJgj.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DniJ4hGb.css">
 </head>
 <body class="help">
   <canvas tabindex="0"></canvas>
@@ -34,10 +34,9 @@
   </svg>
   <div id="loading">
     <div>
-      <svg class="leaf"><use href="#sprig"/></svg>
-      <div class="title">JIYŪGAOKA</div><div class="subtitle">The Garden After Us</div>
-      <div class="line" role="progressbar" aria-labelledby="status" aria-valuenow="0"></div>
-      <div id="status" role="status" data-en="Preparing the garden">庭を読み込んでいます</div>
+      <div class="title" id="loading-title">JIYŪGAOKA</div><div class="subtitle">The Garden After Us</div>
+      <div class="line" role="progressbar" aria-labelledby="loading-title" aria-valuenow="0"></div>
+      <div id="status" role="status"></div>
     </div>
   </div>
   <main id="hud">
@@ -112,7 +111,7 @@
     </dl>
   </div>
 <div id="fade"></div>
-<style>.places,.garden-links a{color:inherit;pointer-events:auto;text-underline-offset:4px;-webkit-text-decoration:underline #fff9;text-decoration:underline #fff9}.garden-links{letter-spacing:.06em;align-items:center;gap:20px;font:12px/1.7 system-ui;display:flex}.signature{position:relative}.signature .garden-links{white-space:nowrap;padding-top:10px;position:absolute;top:100%;left:0}.garden-links a,.places{text-shadow:0 1px 4px #0a1816,0 1px 9px #071715;padding-block:7px}body.locked .garden-links,body.ready #garden-loading{display:none}#garden-loading{text-align:center;z-index:7;width:100%;font:13px system-ui;position:fixed;top:calc(50% + 142px);left:0}#garden-error{z-index:100;color:#f3f2ec;text-align:center;background:#192a22;place-content:center;padding:26px;font:15px/1.9 system-ui;display:grid;position:fixed;inset:0}#garden-error[hidden]{display:none}#garden-error h1{letter-spacing:.035em;font:30px/1.25 Georgia,serif}#garden-error p{text-wrap:pretty;max-width:30em;margin:1em auto}#garden-error .garden-links{justify-content:center;margin-top:1em;font-size:14px}@media (width<=700px){.signature .garden-links{gap:14px;padding-top:3px;font-size:11px}body.ginza small{letter-spacing:.09em;font-size:10px;line-height:2}body.ginza nav{top:calc(4.25vh + 64px)}body.ginza section{max-width:49vw}body.ginza select{min-width:0}body.ginza footer{max-width:49vw;padding-bottom:3.5vh;line-height:1.4}body.ginza footer span{white-space:normal;margin:0;font-size:10px}}@media (height<=460px){#garden-loading{top:auto;bottom:3vh}}</style>
+<style>.places,.garden-links a{color:inherit;pointer-events:auto;text-underline-offset:4px;-webkit-text-decoration:underline #fff9;text-decoration:underline #fff9}.garden-links{letter-spacing:.06em;align-items:center;gap:20px;font:12px/1.7 system-ui;display:flex}.signature{position:relative}.signature .garden-links{white-space:nowrap;padding-top:10px;position:absolute;top:100%;left:0}.garden-links a,.places{text-shadow:0 1px 4px #0a1816,0 1px 9px #071715;padding-block:7px}body.locked .garden-links,body.ready #garden-loading{display:none}#garden-loading{text-align:center;z-index:7;width:100%;font:13px system-ui;position:fixed;top:calc(50% + 118px);left:0}#garden-error{z-index:100;color:#f3f2ec;text-align:center;background:#192a22;place-content:center;padding:26px;font:15px/1.9 system-ui;display:grid;position:fixed;inset:0}#garden-error[hidden]{display:none}#garden-error h1{letter-spacing:.035em;font:30px/1.25 Georgia,serif}#garden-error p{text-wrap:pretty;max-width:30em;margin:1em auto}#garden-error .garden-links{justify-content:center;margin-top:1em;font-size:14px}@media (width<=700px){.signature .garden-links{gap:14px;padding-top:3px;font-size:11px}body.ginza small{letter-spacing:.09em;font-size:10px;line-height:2}body.ginza nav{top:calc(4.25vh + 64px)}body.ginza section{max-width:49vw}body.ginza select{min-width:0}body.ginza footer{max-width:49vw;padding-bottom:3.5vh;line-height:1.4}body.ginza footer span{white-space:normal;margin:0;font-size:10px}}@media (height<=300px){#garden-loading{top:auto;bottom:3vh}}</style>
 <div id="garden-loading"><a class="places" href="../">場所を選び直す</a></div>
 <div id="garden-error" role="alert" lang="ja" hidden>
   <div>

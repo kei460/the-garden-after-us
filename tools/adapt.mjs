@@ -19,7 +19,7 @@ const integration = (key,credits) =>  `
 .signature .garden-links{position:absolute;top:100%;left:0;padding-top:10px;white-space:nowrap}
 .garden-links a,.places{padding-block:7px;text-shadow:0 1px 4px #0a1816,0 1px 9px #071715}
 body.locked .garden-links,body.ready #garden-loading{display:none}
-#garden-loading{position:fixed;left:0;top:calc(50% + 142px);width:100%;text-align:center;font:13px system-ui;z-index:7}
+#garden-loading{position:fixed;left:0;top:calc(50% + 118px);width:100%;text-align:center;font:13px system-ui;z-index:7}
 #garden-error{position:fixed;inset:0;z-index:100;background:#192a22;color:#f3f2ec;display:grid;place-content:center;padding:26px;text-align:center;font:15px/1.9 system-ui}
 #garden-error[hidden]{display:none}
 #garden-error h1{font:normal 30px/1.25 Georgia,serif;letter-spacing:.035em}
@@ -34,7 +34,7 @@ body.locked .garden-links,body.ready #garden-loading{display:none}
   body.ginza footer{max-width:49vw;line-height:1.4;padding-bottom:3.5vh}
   body.ginza footer span{margin:0;font-size:10px;white-space:normal}
 }
-@media(max-height:460px){#garden-loading{top:auto;bottom:3vh}}
+@media(max-height:300px){#garden-loading{top:auto;bottom:3vh}}
 </style>
 <div id="garden-loading">${back}</div>
 <div id="garden-error" role="alert" lang="ja" hidden>

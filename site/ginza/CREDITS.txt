@@ -1,3 +1,9 @@
+The Garden After Us — 銀座四丁目交差点
+
+銀座の街並みは、本作の制作者が中央区の3D都市モデルを加工し、建物や植生を加えて描きました。非公式の作品です。
+出典　国土交通省 Project PLATEAU「3D都市モデル（Project PLATEAU）中央区（2025年度）」
+https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025
+
 # Asset credits
 
 ## Skies and surfaces

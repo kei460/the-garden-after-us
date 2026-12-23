@@ -10,6 +10,20 @@ function replace(text, pattern, replacement) {
 }
 
 const back = '<a class="places" href="../">場所を選び直す</a>'
+const creditFile = {jiyugaoka:'third-party.txt',ginza:'CREDITS.txt'}
+// Both the homepage and the works link directly to these notices.
+const attribution = {
+  jiyugaoka: `The Garden After Us — 自由が丘駅
+
+自由が丘駅周辺の建物は、目黒区の3D都市モデルにある寸法をもとに、本作の制作者が配置と形状を簡略化しました。非公式の作品です。
+出典　国土交通省 Project PLATEAU「3D都市モデル（Project PLATEAU）目黒区（2023年度）」
+https://www.geospatial.jp/ckan/dataset/plateau-13110-meguro-ku-2023`,
+  ginza: `The Garden After Us — 銀座四丁目交差点
+
+銀座の街並みは、本作の制作者が中央区の3D都市モデルを加工し、建物や植生を加えて描きました。非公式の作品です。
+出典　国土交通省 Project PLATEAU「3D都市モデル（Project PLATEAU）中央区（2025年度）」
+https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025`
+}
 const fail = "document.dispatchEvent(new Event('garden-failed'))"
 const integration = (key,credits) =>  `
 <style>
@@ -107,7 +121,7 @@ function stationEntrance(work,main) {
 
 export function adapt(key,work) {
   const station = key==='jiyugaoka'
-  const credits = station ? 'third-party.txt' : 'CREDITS.txt'
+  const credits = creditFile[key]
   const index = join(work,'index.html'), src = join(work,'src/main.ts')
   let html = read(index), main = read(src)
   if (station) {
@@ -154,7 +168,8 @@ export function collect(key,work,out) {
   }
   for (const name of key==='ginza'?['CREDITS.txt','third-party.txt']:['third-party.txt']) {
     const file = join(out,name)
-    writeFileSync(file,read(file).replaceAll('](public/','](').replaceAll('](LICENSE)','](LICENSE.txt)')+
+    const intro = name===creditFile[key] ? attribution[key]+'\n\n' : ''
+    writeFileSync(file,intro+read(file).replaceAll('](public/','](').replaceAll('](LICENSE)','](LICENSE.txt)')+
       '\n\nWeb edition — The Garden After Us\nNavigation, deployment paths and startup messages adapted for web distribution.\n'+
       (name==='CREDITS.txt' ? 'Additional software notices and full license texts follow.\n\n'+read(join(out,'third-party.txt')) : ''))
   }

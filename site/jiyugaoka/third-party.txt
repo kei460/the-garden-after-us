@@ -1,3 +1,9 @@
+The Garden After Us — 自由が丘駅
+
+自由が丘駅周辺の建物は、目黒区の3D都市モデルにある寸法をもとに、本作の制作者が配置と形状を簡略化しました。非公式の作品です。
+出典　国土交通省 Project PLATEAU「3D都市モデル（Project PLATEAU）目黒区（2023年度）」
+https://www.geospatial.jp/ckan/dataset/plateau-13110-meguro-ku-2023
+
 Jiyūgaoka WebGPU study · Based on https://github.com/norio/tokyo-platform
 
 MIT License

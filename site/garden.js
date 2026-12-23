@@ -29,7 +29,7 @@ function caption(time) {
       place.append(suffix)
     }
   }
-  const date = time >= 9.4 && time < 22.6 ? '2126' : '2026'
+  const date = time >= 9.4 && time < 22.6 ? '2127' : '2027'
   if (year.textContent !== date) year.textContent = date
   const fade = (start, end) => Math.min(1, Math.max(0, 1 - (time - start) / .24, (time - end) / .24))
   const opacity = Math.min(fade(6, 9.4), fade(21, 22.6))
@@ -153,12 +153,12 @@ function initFilm() {
   observer.observe(hero)
 }
 
-// An anchor jump can put a photo under a stationary mouse and fire pointerenter.
-// Wait for actual pointer movement before previewing the other year.
+// Scrolling can fire pointerenter under a stationary mouse. Keyboard activation
+// has no pointer coordinates, so wait for a move over a photo in either case.
 const touchGallery = matchMedia('(hover: none), (pointer: coarse)')
-let jump
-hero.querySelector('.choose').addEventListener('click', event => {
-  jump = {x:event.clientX, y:event.clientY}
+let waitForMove = false
+hero.querySelector('.choose').addEventListener('click', () => {
+  waitForMove = true
 })
 for (const card of document.querySelectorAll('#locations article')) {
   const link = card.querySelector('.visit')
@@ -179,8 +179,8 @@ for (const card of document.querySelectorAll('#locations article')) {
   else preview.addEventListener('load', ready, {once:true})
   function hover(e) {
     if (hovering || e.pointerType !== 'mouse' || touchGallery.matches) return
-    if (jump && Math.abs(e.clientX - jump.x) < 2 && Math.abs(e.clientY - jump.y) < 2) return
-    jump = null
+    if (waitForMove && e.type === 'pointerenter') return
+    waitForMove = false
     hovering = true
     update()
   }

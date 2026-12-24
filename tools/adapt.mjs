@@ -168,7 +168,8 @@ export function adapt(key,work) {
   }
   main = replace(main,/boot\(\)\.catch\(/,'if(Reflect.get(navigator,"gpu"))boot().catch(')
   const name = station ? '自由が丘駅' : '銀座四丁目交差点'
-  const meta = '<meta name="description" content="'+name+'の2026年と2126年を歩く、WebGPUによる3D作品。">\n'+
+  const years = !station && html.includes('<button>2027</button>') ? '2027年と2127年' : '2026年と2126年'
+  const meta = '<meta name="description" content="'+name+'の'+years+'を歩く、WebGPUによる3D作品。">\n'+
     '<meta property="og:title" content="'+name+' — The Garden After Us">\n'+
     '<meta property="og:url" content="'+url+key+'/">\n'+
     '<meta property="og:image" content="'+url+'media/share.jpg">\n'

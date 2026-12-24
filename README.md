@@ -2,7 +2,7 @@
 
 人間が去ったあと、街は庭になる。
 
-[入口](https://kei460.github.io/the-garden-after-us/) で写真にマウスを重ねるか、Tab キーで選ぶと、同じ場所の100年後を見られます。タッチ画面は写真左上の年で切り替えられます。[自由が丘駅](https://kei460.github.io/the-garden-after-us/jiyugaoka/) と [銀座四丁目交差点](https://kei460.github.io/the-garden-after-us/ginza/) は、どちらも2026年から始まります。
+[入口](https://kei460.github.io/the-garden-after-us/) で写真にマウスを重ねるか、Tab キーで選ぶと、同じ場所の100年後を見られます。タッチ画面は写真左上の年で切り替えられます。[自由が丘駅](https://kei460.github.io/the-garden-after-us/jiyugaoka/) は2026年、[銀座四丁目交差点](https://kei460.github.io/the-garden-after-us/ginza/) は2027年から始まります。
 
 ## 歩き方
 
@@ -49,7 +49,7 @@ npm run update:all -- --jiyugaoka="$STATION_SHA" --ginza="$CROSSING_SHA"
 2. 更新は指定リモート上のコミットを一時展開し、公開用の導線とエラー案内を組み込み、ロックファイルどおりに `npm ci` と `npm run build` を実行します。既存の dist は利用しません。作品の比較資料と開発専用の表示は除外します。新規素材は出典を確認し、必要に応じて `tools/required.json`、`tools/adapt.mjs`、検査を見直します。
    自由が丘では一時コピーに入口のカメラ設定と、管理者の設定フォルダに保存した `jiyugaoka-evening.patch` を適用します。Chrome で2026年の夕景の間接光を再計算します。参照元の変更で差分が適用できなくなった場合は、夕景と2126年の昼光をそれぞれ確認し、差分を更新してください。
 3. 両方を更新する場合、2本の準備と検査がそろうまで配信フォルダを変更しません。更新だけでは push されません。同じ成果物なら再公開も不要です。
-4. `npm test`、`npm run validate`、`npm run preview` を実行します。PC、狭い画面、タッチ、Tab、往復フェード、動きを減らす設定、案内の Esc を確認します。トップの通信に作品データが含まれないことを確認します。両作品で起動、直接アクセス、再読込、2026年開始、歩行、視点、音、年代の往復、ホーム移動と列車、交差点と交通、クレジット、入口への復帰を確認します。非対応時の案内、Console と Network も確認します。
+4. `npm test`、`npm run validate`、`npm run preview` を実行します。PC、狭い画面、タッチ、Tab、往復フェード、動きを減らす設定、案内の Esc を確認します。トップの通信に作品データが含まれないことを確認します。両作品で起動、直接アクセス、再読込、各作品の開始年、歩行、視点、音、年代の往復、ホーム移動と列車、交差点と交通、クレジット、入口への復帰を確認します。非対応時の案内、Console と Network も確認します。
 5. 公開の依頼があるときは、差分、容量、素材条件、個人情報、非公開パス、対象外の作品を点検します。公開可能なファイルだけを明示的に stage し、`git diff --cached --stat` と内容を確認して main に commit し、`git push origin main` を実行します。公式 Actions が site のみを検査・配信します。手動実行は main の Pages ワークフローから行えます。
 
 ## 配信の照合と記録

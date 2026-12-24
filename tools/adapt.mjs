@@ -34,8 +34,8 @@ const integration = (key,credits) =>  `
 <style>
 .places,.garden-links a{color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#fff9}
 .garden-links{display:flex;gap:20px;align-items:center;font:12px/1.7 system-ui;letter-spacing:.06em}
-body.ginza{--edge:clamp(22px,3.3vw,72px)}
-body.ginza header{padding-top:calc(var(--edge)*.79 + env(safe-area-inset-top));padding-left:calc(var(--edge) + env(safe-area-inset-left));text-shadow:none}
+body.${key}{--edge:clamp(22px,3.3vw,72px)}
+body.${key} header{padding-top:calc(var(--edge)*.79 + env(safe-area-inset-top));padding-left:calc(var(--edge) + env(safe-area-inset-left));text-shadow:none}
 header .signature{display:flex;position:relative;align-items:center;gap:13px;width:max-content;min-height:54px;white-space:nowrap;color:#fffdf1;filter:drop-shadow(0 1px 5px #09140cb3)}
 .signature .garden-branch{width:clamp(72px,5.6vw,104px);aspect-ratio:120/56;background:url('./src/branch.svg?inline') center/contain no-repeat;filter:brightness(0) invert(1)}
 .signature .title,.signature .subtitle{font-family:'Times New Roman','Yu Mincho',serif;font-weight:400;line-height:1.1}
@@ -53,7 +53,7 @@ body.locked .garden-links,body.ready #garden-loading{display:none}
 #garden-error p{max-width:30em;margin:1em auto;text-wrap:pretty}
 #garden-error .garden-links{justify-content:center;font-size:14px;margin-top:1em}
 @media(max-width:790px),(max-height:530px){
-  body.ginza{--edge:17px}
+  body.${key}{--edge:17px}
   header .signature{gap:7px;min-height:44px}
   .signature .garden-branch{width:54px}
   .signature .title{font-size:18px;letter-spacing:.1em}
@@ -61,14 +61,14 @@ body.locked .garden-links,body.ready #garden-loading{display:none}
   .signature .garden-links{padding-top:3px;font-size:11px}
 }
 @media(max-width:700px){
-  body.ginza nav{top:calc(var(--edge)*.79 + env(safe-area-inset-top) + 90px);left:calc(var(--edge) + env(safe-area-inset-left));right:auto}
-  body.ginza section{max-width:49vw}
-  body.ginza select{min-width:0}
-  body.ginza footer{max-width:49vw;line-height:1.4;padding-bottom:3.5vh}
-  body.ginza footer span{margin:0;font-size:10px;white-space:normal}
+  body.${key} nav{top:calc(var(--edge)*.79 + env(safe-area-inset-top) + 90px);left:calc(var(--edge) + env(safe-area-inset-left));right:auto}
+  body.${key} section{max-width:49vw}
+  body.${key} select{min-width:0}
+  body.${key} footer{max-width:49vw;line-height:1.4;padding-bottom:3.5vh}
+  body.${key} footer span{margin:0;font-size:10px;white-space:normal}
 }
 @media(max-width:375px){
-  body.ginza{--edge:10px}
+  body.${key}{--edge:10px}
   .signature .garden-branch{width:44px}
 }
 @media(max-width:355px){
@@ -112,7 +112,7 @@ body.locked .garden-links,body.ready #garden-loading{display:none}
 </script>
 `
 
-function stationEntrance(work,main) {
+function stationEntrance(work) {
   // Keep the studs and both parts of the inner rib parallel to the tracks.
   // The cross-platform strips at the stair landings stay in place.
   const deck = join(work,'src/deck.ts')
@@ -121,29 +121,6 @@ function stationEntrance(work,main) {
     paving = replace(paving,'('+x+'+recess)*sign',x+'*sign')
   }
   writeFileSync(deck,paving)
-
-  const layout = join(work,'src/layout.ts')
-  writeFileSync(layout,replace(read(layout),'home:[2.42,12.85,...homeDirection]','home:[2.25,-9.45,-Math.PI,0]'))
-  const walk = join(work,'src/walk.ts')
-  let motion = replace(read(walk),'const [x,z,yaw,pitch]=Object.hasOwn(studyViews,name)?studyViews[name]:studyViews.home',
-    'const view=Object.hasOwn(studyViews,name)?studyViews[name]:studyViews.home\nconst [x,z,yaw,pitch]=view')
-  motion = replace(motion,'  return (dt:number,t:number)=>{',`  function frameHome(){
-    if(view!==studyViews.home)return
-    // Screen x = 2/3 corresponds to +1/3 in normalized device coordinates.
-    // Reframe on resize only while the visitor is still at the starting view.
-    const atHome=pos.x===start.x && pos.y===start.z && aim===start.yaw && tilt===start.pitch
-    start.yaw=studyViews.home[2]+Math.atan(1/(3*camera.projectionMatrix.elements[0]))
-    if(atHome)yaw=aim=start.yaw
-  }
-  function walk(dt:number,t:number){`)
-  motion = replace(motion,'    return weight\n  }','    return weight\n  }\n  return {walk,frameHome}')
-  writeFileSync(walk,motion)
-
-  // Use the final projection, including portrait framing and any lens override.
-  main = replace(main,'const walk=walker(','const {walk,frameHome}=walker(')
-  main = replace(main,'camera.updateProjectionMatrix()','camera.updateProjectionMatrix()\n    frameHome()')
-  const lens = '68-(camera.aspect-1)*9'
-  return replace(main,lens,`params.has('view') && params.get('view')!=='home' ? ${lens} : 63-(camera.aspect-1.6)*9`)
 }
 
 export function adapt(key,work) {
@@ -154,9 +131,8 @@ export function adapt(key,work) {
   html = replace(html,'sprig.svg"','sprig.svg?v=branch"')
   copyFileSync(join(site,'media/sprig.svg'),join(work,'public/sprig.svg'))
   if (station) {
-    html = replace(html, / *<symbol id="sprig"[^>]*>[\s\S]*?<\/symbol>\n/, '')
-    html = replace(html, /<div class="signature">[\s\S]*?<\/div>(?=\s*<div class="years )/, signature(key))
-    main = stationEntrance(work,main)
+    html = replace(html, /<header>.*?<\/header>/, '<header>'+signature(key)+'</header>')
+    stationEntrance(work)
     const ui = join(work,'src/ui.ts')
     writeFileSync(ui, replace(read(ui),"element('loading').classList.add('failed')",fail+"\n      element('loading').classList.add('failed')"))
   } else {
@@ -168,7 +144,7 @@ export function adapt(key,work) {
   }
   main = replace(main,/boot\(\)\.catch\(/,'if(Reflect.get(navigator,"gpu"))boot().catch(')
   const name = station ? '自由が丘駅' : '銀座四丁目交差点'
-  const years = !station && html.includes('<button>2027</button>') ? '2027年と2127年' : '2026年と2126年'
+  const years = html.includes('>2027</button>') ? '2027年と2127年' : '2026年と2126年'
   const meta = '<meta name="description" content="'+name+'の'+years+'を歩く、WebGPUによる3D作品。">\n'+
     '<meta property="og:title" content="'+name+' — The Garden After Us">\n'+
     '<meta property="og:url" content="'+url+key+'/">\n'+

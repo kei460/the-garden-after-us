@@ -82,7 +82,13 @@ export function workCheck(key,dir) {
     for (const item of ['PLATEAU','CC BY-SA 4.0','Microsoft','CARLA','100STYLE','Karol Miklas','Basis Universal']) assert(credits.includes(item))
     assert.equal(json(join(dir,'models/walk/rig.json')).persons.length,8)
   } else {
-    assert.match(html,/data-island="1"/)
+    // Earlier releases offered both platforms. Keep them available for restoration.
+    if (html.includes('id="view-menu"')) {
+      assert.match(html,/data-year="2027"/)
+      assert.match(html,/data-year="2127"/)
+      assert.match(html,/id="audio"/)
+      assert.doesNotMatch(html,/data-island|id="transfer"|5・6番線/)
+    } else assert.match(html,/data-island="1"/)
     assert.match(read(join(dir,'third-party.txt')),/OpenStreetMap/)
   }
   return list

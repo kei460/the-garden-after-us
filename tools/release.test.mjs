@@ -54,6 +54,13 @@ test('Evening needs both lighting assets, while older daylight releases remain r
   assert.throws(check,/Missing qwantani/)
   put(dir,sky,'sky')
   assert.doesNotThrow(check)
+  const station='<a href="../">場所を選び直す</a><div id="garden-error"></div><button id="audio"></button><div id="view-menu"></div><button data-year="2027"></button><button data-year="2127"></button><script src="./assets/index-app.js"></script>'
+  put(dir,'index.html',station)
+  assert.doesNotThrow(check)
+  for(const control of ['id="transfer"','data-island="1"']){
+    put(dir,'index.html',station+'<button '+control+'></button>')
+    assert.throws(check,/data-island/)
+  }
 })
 
 test('No new release when the remote is unchanged',t=>{

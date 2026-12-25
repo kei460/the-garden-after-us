@@ -23,7 +23,7 @@
   text-rendering:optimizeLegibility;
 }
 *{box-sizing:border-box}
-body,h1,h2,h3,p,ul,dd{margin:0}
+body,h1,h2,h3,p,ul{margin:0}
 body{min-width:0}
 h1,h2,h3{font-weight:400}
 a,button{color:inherit;touch-action:manipulation}
@@ -90,12 +90,6 @@ button{background:none;border:0;border-radius:0;padding:0;font:inherit;letter-sp
   display:inline-flex;
   align-items:center;
   justify-content:center;
-}
-.masthead button+button::before{
-  content:"";
-  height:1em;
-  margin-inline:clamp(20px,2.45vw,42px);
-  border-inline-start:1px solid #fff9;
 }
 .sprig{display:block;width:clamp(76px,6.35vw,112px);height:auto;filter:brightness(0) invert(1)}
 .title{align-self:center;padding-block:.8em .45em}
@@ -181,8 +175,6 @@ dialog button{position:absolute;right:8px;top:8px;width:44px;height:44px;font:30
 dialog p+p,dialog ul{margin-top:1em}
 dialog ul{list-style:none;padding:0}
 dialog li a{display:inline-block;padding:6px 0}
-dl{margin:1em 0 0;display:grid;grid-template-columns:auto 1fr;gap:.8em 1em}
-dt{font-weight:600}
 html:has(dialog[open]){overflow:hidden}
 dialog a{text-decoration:underline}
 @media(hover:hover){
@@ -227,7 +219,6 @@ dialog a{text-decoration:underline}
   :root{--gutter:clamp(17px,5.95vw,42px);--small:clamp(.75rem,3.3vw,.9375rem)}
   .hero{padding-block:clamp(12px,2.1svh,23px) clamp(20px,3.2svh,32px);gap:clamp(14px,2.2svh,22px)}
   .masthead,.hero-foot{letter-spacing:.075em}
-  .masthead button+button::before{margin-inline:clamp(10px,3.35vw,24px)}
   .sprig{width:clamp(48px,15.6vw,76px)}
   .hero-foot{align-items:flex-end;font-size:clamp(.875rem,3.77vw,1rem)}
   .player{grid-template-columns:auto 44px;column-gap:3px;margin-right:-12px;row-gap:.2rem}
@@ -253,7 +244,6 @@ dialog a{text-decoration:underline}
   footer i{display:none}
   dialog{padding:32px 24px 26px;font-size:.9rem;line-height:1.82}
   dialog h2{font-size:1.15rem}
-  dl{gap:.8em}
 }
 @media(max-width:720px) and (aspect-ratio > 4/5){
   .title{padding:1rem 0}

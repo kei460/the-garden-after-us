@@ -190,6 +190,16 @@ dialog a{text-decoration:underline}
   .switch button:focus-visible{outline-color:white;outline-offset:-3px}
   .switch button+button::before{content:"";position:absolute;top:32%;bottom:32%;left:0;border-left:1px solid #fff8;transform:skew(-15deg)}
 }
+/* Leave the bridge name clear on narrow cards. Extend each touch target
+   into the gap above the picture to keep the full 44px hit area. */
+.bridge-preview{container:bridge / inline-size}
+@container bridge (width < 326px){
+  .date{font-size:min(21px,7.9cqi)}
+  .touch .switch{--badge:13.5cqi;height:var(--badge);align-items:flex-end;font-size:min(19px,7cqi)}
+  .switch button{padding-top:calc(44px - var(--badge))}
+  .switch button[aria-pressed=true]::after{bottom:calc(var(--badge) * .14)}
+  .switch button+button::before{top:auto;bottom:calc(var(--badge) * .32);height:calc(var(--badge) * .36)}
+}
 @media(min-aspect-ratio:2/1){
   .hero{min-height:94svh;padding-block:4svh}
   .poster img,.hero video{object-position:50% 19%}

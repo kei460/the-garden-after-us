@@ -17,6 +17,12 @@ test('The gallery and the filmed homepage each require their own complete manife
   const movie = '<header><video muted playsinline loop></video></header>'
   checkFront('<header></header>',gallery)
   checkFront(movie,filmed)
+  const three=movie+'<a href="./nihonbashi/"></a><a href="./nihonbashi/CREDITS.txt"></a>'
+  const expanded=[...filmed,'media/nihonbashi-2027.webp','media/nihonbashi-2127.webp']
+  checkFront(three,expanded)
+  assert.throws(()=>checkFront(three,filmed))
+  assert.throws(()=>checkFront(movie,expanded))
+  assert.throws(()=>checkFront(three,expanded.slice(0,-1)))
   assert.throws(() => checkFront('<header></header>',filmed))
   for (const path of filmed) assert.throws(() => checkFront(movie,filmed.filter(name => name !== path)))
   for (const file of ['media/take.mp4','media/frame.png','media/source.mov','other.js']) {

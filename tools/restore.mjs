@@ -31,11 +31,17 @@ if (import.meta.main) {
   const target=explicit ? rows.findLast(r=>r.commit===explicit)
     : previous(rows,scope,scope==='site'?live.hash:live.sums[scope])
   assert(target,'No distinct verified release. Do not guess.')
-  if (scope!=='site') for (const k of keys.filter(k=>k!==scope))
+  if (scope!=='site') assert(live.sums[scope] && target.sums[scope],'Choose a release containing this work')
+  if (scope!=='site') for (const k of keys.filter(k=>k!==scope && live.sums[k]))
     assert.equal(digest(workCheck(k,join(site,k))),live.sums[k],'Unexpected changes in '+k)
   operation(scope,id=>{
     const record={id,scope,from:head,restored:target.commit,sources:{...live.sources},sums:{...live.sums}}
     for(const k of parts){
+      if (!target.sums[k]) {
+        delete record.sources[k]
+        delete record.sums[k]
+        continue
+      }
       record.sources[k]=target.sources[k]
       record.sums[k]=target.sums[k]
     }

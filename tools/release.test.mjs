@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { transaction, git, read, select } from './lib.mjs'
@@ -88,6 +88,21 @@ test('Reject an unpublished pin and flag diverging branches for review',t=>{
   assert.equal(options.state,'review')
   assert.equal(options.heads.length,2)
   assert.equal(select({repo,branch:'main'},refs,base).sha,base)
+})
+test('Adding a third work is atomic and a two-work snapshot restores only the original gallery',t=>{
+  const {dir,repo,base,values}=fixture(t)
+  const bridge=join(dir,'nihonbashi')
+  assert.throws(()=>transaction('all',(k,out)=>{
+    if(k==='nihonbashi') throw Error('third build failed')
+    update(k,out)
+  },noop,noop,dir),/third build failed/)
+  assert.deepEqual(values(),['top','j0','g0'])
+  assert(!existsSync(bridge))
+  transaction('all',update,noop,noop,dir)
+  assert.equal(read(join(bridge,'index.html')),'new-nihonbashi')
+  transaction('site',(k,out,w)=>extract(repo,base,k,out,w),noop,noop,dir)
+  assert(!existsSync(bridge))
+  assert.deepEqual(values(),['top','j0','g0'])
 })
 test('Second build fails, neither work is replaced',t=>{
   const {dir,values}=fixture(t)

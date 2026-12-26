@@ -6,7 +6,7 @@ import { site, keys, read, json, root, url, git } from './lib.mjs'
 
 export const required = json(join(root,'tools/required.json'))
 const front = ['index.html','garden.js','garden.css','media/share.jpg','media/branch.svg','media/sprig.svg',
-  ...keys.flatMap(k=>[2026,2126].map(y=>'media/'+k+'-'+y+'.webp'))]
+  ...['jiyugaoka','ginza'].flatMap(k=>[2026,2126].map(y=>'media/'+k+'-'+y+'.webp'))]
 const film = [
   'media/garden-loop.mp4', 'media/garden-loop-portrait.mp4',
   'media/garden-poster.webp', 'media/garden-poster-portrait.webp',
@@ -70,6 +70,7 @@ export function workCheck(key,dir) {
   }
   for (const {path} of list) {
     if (expected.delete(path)) continue
+    if (key==='nihonbashi' && /^assets\/engine-[\w-]+\.js$/.test(path)) continue
     assert(/^assets\/(index|three-(core|renderer|tsl)|basis_transcoder)-[\w-]+\.(js|css|wasm)$/.test(path),'Review new asset '+path)
   }
   assert.equal(expected.size,0,'Missing '+[...expected].join(', '))
@@ -77,7 +78,14 @@ export function workCheck(key,dir) {
   assert.match(html,/id="garden-error"/)
   assert(!/(?:compare|review|pass\d+)\//.test(html))
   assert.match(read(join(dir,'third-party.txt')),/Copyright \(c\) 2026 norio/)
-  if (key==='ginza') {
+  if (key==='nihonbashi') {
+    assert.equal(html.match(/href="\.\.\/">場所を選び直す/g)?.length,3)
+    for (const year of [2027,2127]) assert(html.includes('data-year="'+year+'"'))
+    assert.equal(list.filter(f=>/^assets\/engine-[\w-]+\.js$/.test(f.path)).length,1)
+    const credits = read(join(dir,'CREDITS.txt'))
+    for (const item of ['PLATEAU','CC BY 4.0','Microsoft','CARLA','100STYLE','Basis Universal']) assert(credits.includes(item))
+    assert.equal(json(join(dir,'models/walk/rig.json')).persons.length,8)
+  } else if (key==='ginza') {
     const credits = read(join(dir,'CREDITS.txt'))
     for (const item of ['PLATEAU','CC BY-SA 4.0','Microsoft','CARLA','100STYLE','Karol Miklas','Basis Universal']) assert(credits.includes(item))
     assert.equal(json(join(dir,'models/walk/rig.json')).persons.length,8)
@@ -96,15 +104,21 @@ export function workCheck(key,dir) {
 export function checkFront(html, paths) {
   // A site restored from before the film has just the original gallery.
   const expected = /<video\b/i.test(html) ? [...front,...film] : [...front]
+  if (html.includes('href="./nihonbashi/"')) {
+    expected.push('media/nihonbashi-2027.webp','media/nihonbashi-2127.webp')
+    assert(html.includes('href="./nihonbashi/CREDITS.txt"'))
+  }
   assert.deepEqual([...paths].sort(),expected.sort())
 }
 export function validate(dir=site) {
-  for (const key of keys) workCheck(key,join(dir,key))
+  // Historical two-work releases must match their own gallery and file set.
+  const works = keys.filter(k=>k!=='nihonbashi' || existsSync(join(dir,k)))
+  for (const key of works) workCheck(key,join(dir,key))
   const files = scan(dir)
   const top = files.filter(f=>!keys.includes(f.path.split('/')[0]))
   const html = read(join(dir,'index.html'))
   checkFront(html,top.map(f=>f.path))
-  for (const k of keys) assert(html.includes('href="./'+k+'/"'))
+  for (const k of keys) assert.equal(html.includes('href="./'+k+'/"'),works.includes(k),'Gallery mismatch for '+k)
   assert(html.includes(url+'media/share.jpg'))
   const bytes = files.reduce((n,f)=>n+f.size,0)
   assert(bytes<1e9,'Pages size limit')

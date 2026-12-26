@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172825">
+  <title>日本橋　2027 ｜ The Garden After Us</title>
+  <link rel="icon" href="./sprig.svg?v=branch">
+  <script>
+    (() => {
+      // Same return path when even the application module cannot load.
+      const fail = () => {
+        if (!document.body || !document.getElementById('garden-error')) {
+          document.addEventListener('DOMContentLoaded', fail, { once: true })
+          return
+        }
+        const panel = document.getElementById('garden-error')
+        if (!panel.hidden) return
+        if (!navigator.gpu) document.getElementById('garden-reason').textContent =
+          'この環境ではWebGPUを利用できません。3Dの探索にはWebGPU対応のPCブラウザをお使いください。トップでは両年代の風景を楽しめます。'
+        panel.hidden = false
+        for (const child of document.body.children) if (child !== panel) child.inert = true
+        panel.querySelector('a').focus()
+      }
+      document.addEventListener('garden-failed', fail)
+      window.addEventListener('error', e => {
+        if (!document.body?.classList.contains('ready') && (e.error || e.target?.tagName === 'SCRIPT')) fail()
+      }, true)
+      window.addEventListener('unhandledrejection', () => {
+        if (!document.body?.classList.contains('ready')) fail()
+      })
+    })()
+  </script>
+<meta name="description" content="日本橋の2027年と2127年を歩く、WebGPUによる3D作品。">
+<meta property="og:title" content="日本橋 — The Garden After Us">
+<meta property="og:url" content="https://kei460.github.io/the-garden-after-us/nihonbashi/">
+<meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
+  <script type="module" crossorigin src="./assets/index-CeS5iCZH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oBHuOqaW.css">
+</head>
+<body class="nihonbashi">
+  <canvas id="city" aria-label="日本橋と滝の広場。WASDで移動。Shiftを押すたびに走る・歩くを切り替えます。ドラッグと矢印で見回し、スクロールでズーム、Tで年代を切り替えます。" tabindex="0"></canvas>
+<aside id="loading">
+  <div>
+    <div class="title" id="loading-title">NIHONBASHI</div><div class="subtitle">The Garden After Us</div>
+    <div class="line" role="progressbar" aria-labelledby="loading-title" aria-valuenow="0"></div>
+    <div id="status" role="status"></div>
+  </div>
+</aside>
+<div id="hud">
+<header><div class="signature">
+        <span class="garden-branch" aria-hidden="true"></span>
+        <div><h1 class="title">NIHONBASHI</h1><div class="subtitle" lang="en">The Garden After Us</div></div>
+        <div class="garden-links"><a class="places" href="../">場所を選び直す</a></div>
+      </div></header>
+<nav aria-label="年代と音"><div role="group" aria-label="年代"><button type="button" data-year="2027" aria-keyshortcuts="T" class="active" aria-pressed="true">2027</button><button type="button" data-year="2127" aria-keyshortcuts="T" aria-pressed="false">2127</button></div>
+  <button id="audio" type="button" aria-label="環境音" aria-pressed="false" aria-keyshortcuts="M" title="環境音をオンにする（M）">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <mask id="speaker-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <rect width="24" height="24" fill="white" stroke="none"/>
+        <path class="slash" pathLength="1" d="M3.5 3.5 20.5 20.5" stroke="black" stroke-width="4.6"/>
+      </mask>
+      <path mask="url(#speaker-gap)" d="M6.5 9.5H11L17 3.5V20.5L11 14.5H6.5Z"/>
+      <path class="slash" pathLength="1" d="M3.5 3.5 20.5 20.5"/>
+    </svg>
+  </button>
+</nav>
+<span id="year" aria-hidden="true"></span>
+<footer>
+<div class="location"><b>日本橋</b><span>滝の広場</span></div>
+<div class="shortcuts">
+  <div>
+    <span><kbd>WASD</kbd>移動</span>
+    <span><kbd>Shift</kbd>走る/歩く</span>
+  </div>
+  <div>
+    <span><kbd>ドラッグ</kbd>カメラ</span>
+    <span><kbd>スクロール</kbd>ズーム</span>
+  </div>
+  <div>
+    <span><kbd>T</kbd>年代</span>
+    <span><kbd>R</kbd>初期位置</span>
+    <span><kbd>H</kbd>表示</span>
+  </div>
+</div>
+<section class="view-picker" aria-label="視点を移動">
+  <button type="button" id="view" aria-haspopup="menu" aria-controls="view-menu" aria-expanded="false">
+    <span id="view-label">自由に探索中</span>
+    <svg aria-hidden="true" viewBox="0 0 12 14"><path d="m3.4 5.4 2.6-2.6 2.6 2.6m-5.2 3.2 2.6 2.6 2.6-2.6"/></svg>
+  </button>
+  <div id="view-menu" role="menu" aria-label="視点を移動" hidden>
+    <button type="button" role="menuitemradio" value="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21h14M8 18h8M10 18V9L4 4l1 6 5 3m4 5V9l6-5-1 6-5 3M9 7l3-5 3 5-3 3z"/></svg>麒麟のそば</button>
+    <button type="button" role="menuitemradio" value="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h6l4 6h7v4h-7L8 9H3zM3 19q2-2 4 0t4 0 4 0 5 0M16 3v5m-2-2 2 2 2-2"/></svg>船着場を見下ろす</button>
+    <button type="button" role="menuitemradio" value="2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h5v5h5v5h5v5h3M14 4l6 6m-5 0h5V5"/></svg>滝の広場の階段上</button>
+    <button type="button" role="menuitemradio" value="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M5 17h4v-4h4V9h4V5h4M4 10l6-6M4 4h6v6"/></svg>広場から見上げる</button>
+    <button type="button" role="menuitemradio" value="4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v12m16-12v12M2 8h20v4H2zM3 20q2-2 4 0t4 0 4 0 6 0"/></svg>桟橋の手前</button>
+    <button type="button" role="menuitemradio" value="5"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 15V8h20v7M2 15a5 5 0 0 1 10 0 5 5 0 0 1 10 0M4 8V5m8 3V4m8 4V5M3 19q2-2 4 0t4 0 4 0 6 0"/></svg>水際から日本橋</button>
+  </div>
+</section>
+</footer>
+</div>
+<div id="garden-loading"><a class="places" href="../">場所を選び直す</a></div>
+<div id="garden-error" role="alert" lang="ja" hidden>
+  <div>
+    <h1 lang="en">The Garden After Us</h1>
+    <p id="garden-reason">3Dの初期化に失敗しました。通信状態と、ブラウザのグラフィック アクセラレーションを確認してから再読み込みしてください。</p>
+    <div class="garden-links"><a class="places" href="../">場所を選び直す</a><a href="./CREDITS.txt" target="_blank" rel="noopener">クレジット ↗</a></div>
+  </div>
+</div>
+
+</body>
+</html>

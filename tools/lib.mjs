@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const site = join(root,'site')
-export const keys = ['jiyugaoka','ginza']
+export const keys = ['jiyugaoka','ginza','nihonbashi']
 export const local = resolve(root,process.env.GARDEN_LOCAL || '../.local')
 export const history = join(local,'releases.jsonl')
 export const url = 'https://kei460.github.io/the-garden-after-us/'
@@ -17,11 +17,11 @@ export const json = file => JSON.parse(read(file))
 export const git = (cwd,...args) => execFileSync('git',args,{cwd,encoding:'utf8',maxBuffer:16*1024*1024}).trim()
 export function targets(scope) {
   if (scope === 'all') return [...keys]
-  assert(keys.includes(scope),'Specify jiyugaoka, ginza or all')
+  assert(keys.includes(scope),'Specify jiyugaoka, ginza, nihonbashi or all')
   return [scope]
 }
 export function settings() {
-  const configs = json(join(local,'sources.json'))
+  const configs = json(process.env.GARDEN_SOURCES || join(local,'sources.json'))
   for (const k of keys) {
     const c = configs[k]
     c.repo = resolve(root,c.repo)

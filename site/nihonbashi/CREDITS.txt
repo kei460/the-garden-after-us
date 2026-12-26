@@ -1,0 +1,72 @@
+The Garden After Us 03
+日本橋・滝の広場　2027年1月上旬
+
+公表資料と時期の異なる写真をもとに構成した非公式作品です。
+橋、工事、階段、灯器、移転前の広場と川の高さ、交通と冬の日射には推定と演出を含みます。
+実際の交通規制や運航予定を示すものではありません。写真・図面の原画像は収録していません。
+
+出典　国土交通省 Project PLATEAU「3D都市モデル（Project PLATEAU）中央区（2025年度）」
+https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025
+遠方の街区　同「千代田区（2025年度）」
+https://www.geospatial.jp/ckan/dataset/plateau-13101-chiyoda-ku-2025
+3D都市モデルの著作権は当該地方公共団体に帰属します。公共データ利用規約（第1.0版）。
+https://www.mlit.go.jp/plateau/site-policy/
+加工内容　CityGMLから日本橋周辺の建物と道路を抽出し、座標変換、輪郭の簡略化、
+高さと開口部・外装・街路の再構成、高架の線形と縦断の読み取り、建設中の街区の差し替えを行いました。
+国土交通省や自治体、各施設が制作または監修したものではありません。
+
+形状と配置の参考
+中央区「区で管理する船着場」および移設説明資料
+https://www.city.chuo.lg.jp/a0035/machizukuri/kasen/kudekannrisurufunatukiba.html
+https://www.city.chuo.lg.jp/documents/16731/mizube8_siryou5.pdf
+https://www.city.chuo.lg.jp/documents/4951/2.pdf
+橋梁調査会「日本橋」　https://www.jbec.or.jp/photoarchives/13_nihonbashi/
+橋名板の形とかな表記　同会の親柱の写真、JAF Mate Online
+https://jafmate.jp/essay/road_trivia_20230925.html
+橋名板は筆画を立体で近似しました。
+文化庁 国指定文化財等データベース　https://kunishitei.bunka.go.jp/heritage/detail/102/2073
+江戸橋　中央区観光協会特派員ブログ　https://tokuhain.chuo-kanko.or.jp/detail.php?id=4034
+歴史的鋼橋　https://www.kanenohashi.com/index.php?act=detl&id=248&page=0
+東京の橋　https://www.djq.jp/bridge_liblary/river_nihombashi/tokyo_bridge_nihombashi022_edo.php
+西河岸橋　https://ja.monumen.to/spots/9932
+https://www.mport.info/kandagawa/bridges/nishigashibasi.htm
+首都高速道路　https://www.shutoko.jp/ss/nihonbashi-tikaka/overview/
+日本橋リバーウォーク　https://www.nihonbashiriverwalk.jp/news/20261008/
+警視庁　https://www.keishicho.metro.tokyo.lg.jp/about_mpd/shokai/ichiran/kankatsu/chuo/koban/01.html
+日本橋クルーズ　https://nihonbashi-cruise.jp/access/
+受付　制作依頼者提供の Nihonbashi_Reception.glb を使用。寸法、案内板、資料の絵は推定・創作。
+
+The Garden After Us 共通の表示、交通と光源処理を日本橋向けに変更。
+WebGPU study based on https://github.com/norio/tokyo-platform
+Copyright (c) 2026 norio. MIT. See LICENSE.txt and third-party.txt.
+Three.js and add-ons, Copyright © 2010-2026 three.js authors. MIT. See THREE-LICENSE.txt.
+KTX, Zstandard and other notices in third-party.txt. Basis Universal, Apache 2.0, basis/LICENSE.txt.
+Meshoptimizer by Arseny Kapoulkine, MIT, models/MESHOPT.txt.
+
+Poly Haven, CC0 (https://polyhaven.com/license)
+Asphalt 02, Rob Tuytel, https://polyhaven.com/a/asphalt_02
+Granite Tile 03, Charlotte Baglioni, https://polyhaven.com/a/granite_tile_03
+Kloppenheim 03 (Pure Sky), Greg Zaal and Jarod Guest, https://polyhaven.com/a/kloppenheim_03_puresky
+Material scale, colour, surface wear, atmospheric radiance and sky orientation adapted to this scene.
+
+Signal housing and lens masks adapted from TOKYO OPEN DRIVE by Kei Nakayama (kexi).
+https://github.com/kexi/tokyo-od-game  MIT, models/LICENSE.txt. Converted geometry, lens optics,
+support brackets, phase control and placement adapted here.
+
+CARLA Simulator (https://carla.org/) 0.10.0, vehicles, materials and embedded textures, CC BY 4.0.
+Mercedes, Mini and SUV via M. K. Turkcan, Valdrada fleet24. Reworked materials, wheels,
+glass, Japanese number plates, steering side, occupants, lights, shadows and driving logic.
+https://huggingface.co/datasets/mehmetkeremturkcan/valdrada/tree/main/Content/models/fleet24
+Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, MIT.
+https://github.com/microsoft/Microsoft-Rocketbox  Gonzalez-Franco et al. (2020), doi:10.3389/frvir.2020.561558
+Converted models and textures via Valdrada peds24/rb27. Body-only geometry, texture atlases,
+weights and LOD, walking and seated poses modified. See models/walk/NOTICE.md and MS-LICENSE.txt.
+100STYLE by Ian Mason, Sebastian Starke and Taku Komura (2022), CC BY 4.0.
+https://www.ianxmason.com/100style/  https://zenodo.org/records/8127870
+GEN2 motion via Valdrada peds24. Selected retargeted frames, repacked data, timing, hands,
+feet, head and seated pose adjustments.
+https://huggingface.co/datasets/mehmetkeremturkcan/valdrada/tree/main/Content/models/peds24
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+環境音と効果音
+日本橋の交通音、風、水滴、靴音、飛沫、鳥の声、水中の響きはこの作品のために Web Audio で合成しています。外部の音源や楽曲は使用していません。

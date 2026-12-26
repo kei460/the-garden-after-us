@@ -11,7 +11,7 @@ const port = Number(process.env.PORT || 4173)
 const types = {
   html:'text/html', js:'text/javascript', css:'text/css', json:'application/json',
   svg:'image/svg+xml', webp:'image/webp', jpg:'image/jpeg', png:'image/png', avif:'image/avif',
-  txt:'text/plain', wasm:'application/wasm', glb:'model/gltf-binary', ktx2:'image/ktx2',
+  txt:'text/plain', md:'text/plain', wasm:'application/wasm', glb:'model/gltf-binary', ktx2:'image/ktx2',
   mp3:'audio/mpeg', wav:'audio/wav', ogg:'audio/ogg', m4a:'audio/mp4', mp4:'video/mp4', woff2:'font/woff2'
 }
 

@@ -16,7 +16,9 @@ if (status==='failed') {
   assert.equal(git(root,'branch','--show-current'),'main')
   assert.equal(git(root,'status','--porcelain','--','site'),'')
   const {hash,bytes,files}=validate()
-  for(const k of keys){
+  const works=keys.filter(k=>files.some(f=>f.path.startsWith(k+'/')))
+  assert.deepEqual(Object.keys(candidate.sources).sort(),[...works].sort())
+  for(const k of works){
     assert(candidate.sources[k].sha && candidate.sources[k].branch)
     assert.equal(digest(workCheck(k,join(site,k))),candidate.sums[k])
   }

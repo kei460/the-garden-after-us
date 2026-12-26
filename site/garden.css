@@ -147,7 +147,7 @@ h1 i{display:block;letter-spacing:-.05em;padding-left:.035em}
 .gallery-heading h2{font:400 clamp(2.625rem,3.7vw,5rem)/1 var(--roman);letter-spacing:-.04em}
 .gallery-heading p{font-size:clamp(.8125rem,1.035vw,1.15rem);line-height:1.8;letter-spacing:.086em;line-break:strict}
 .touch-hint{display:none}
-.locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.22vw,54px)}
+.locations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.22vw,54px)}
 article{position:relative;min-width:0}
 .visit{display:block}
 .scene{position:relative;aspect-ratio:16/10;background:#e3e4da;isolation:isolate}
@@ -194,6 +194,10 @@ dialog a{text-decoration:underline}
   .hero{min-height:94svh;padding-block:4svh}
   .poster img,.hero video{object-position:50% 19%}
   .title p{margin-top:4svh}
+}
+@media(min-width:721px) and (max-width:1000px){
+  .caption{flex-direction:column;align-items:flex-start;gap:10px}
+  .locations{gap:2.2vw}
 }
 @media(max-width:900px){
   .gallery-heading{display:block}

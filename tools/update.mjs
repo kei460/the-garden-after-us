@@ -10,7 +10,7 @@ const scope=process.argv[2]
 const selected=targets(scope)
 const args=process.argv.slice(3)
 const options = Object.fromEntries(args.map(a=>{
-  const m=a.match(/^--(sha|jiyugaoka|ginza)=([a-f0-9]{40})$/)
+  const m=a.match(/^--(sha|jiyugaoka|ginza|nihonbashi)=([a-f0-9]{40})$/)
   assert(m && (selected.includes(m[1]) || (m[1]==='sha' && selected.length===1)), 'Use --sha=FULL_SHA or --NAME=FULL_SHA')
   return [m[1],m[2]]
 }))
@@ -20,12 +20,12 @@ operation(scope,id=>{
   const sources={...previous?.sources}
   for (const k of Object.keys(config)) {
     if (!selected.includes(k)) {
-      if (previous) assert.equal(digest(workCheck(k,join(site,k))),previous.sums[k],'Unrelated changes in '+k)
+      if (previous && (previous.sums[k] || existsSync(join(site,k)))) assert.equal(digest(workCheck(k,join(site,k))),previous.sums[k],'Unrelated changes in '+k)
       continue
     }
     const c=config[k], pin=options[k] || options.sha
     sources[k]=select(c,remoteRefs(c.repo),pin)
-    const base=previous?.sources[k].sha || c.baseline
+    const base=previous?.sources[k]?.sha || c.baseline
     if (base && !pin) assert(ancestor(c.repo,base,sources[k].sha),'Review divergent history for '+k)
     console.log(k,sources[k])
   }
@@ -34,7 +34,9 @@ operation(scope,id=>{
   transaction(scope,(k,out,work)=>{
     const c=config[k]
     const tree=sources[k].sha+(c.source==='.'?'':':'+c.source)
-    archive(c.repo,tree,work,[':!dist',':!node_modules'])
+    archive(c.repo,tree,work,k==='nihonbashi'
+      ? ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','src','public']
+      : [':!dist',':!node_modules'])
     assert(existsSync(join(work,'package-lock.json')))
     assert.match(read(join(work,'vite.config.ts')),/base:\s*['"]\.\/['"]/)
     adapt(k,work)

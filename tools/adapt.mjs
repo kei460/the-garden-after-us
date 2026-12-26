@@ -127,7 +127,23 @@ export function adapt(key,work) {
   const station = key==='jiyugaoka'
   const credits = creditFile[key]
   const index = join(work,'index.html'), src = join(work,'src/main.ts')
-  let html = read(index), main = read(src)
+  let html = read(index)
+  const name = key==='nihonbashi' ? '日本橋' : station ? '自由が丘駅' : '銀座四丁目交差点'
+  const years = key==='nihonbashi' || html.includes('>2027</button>') ? '2027年と2127年' : '2026年と2126年'
+  const meta = '<meta name="description" content="'+name+'の'+years+'を歩く、WebGPUによる3D作品。">\n'+
+    '<meta property="og:title" content="'+name+' — The Garden After Us">\n'+
+    '<meta property="og:url" content="'+url+key+'/">\n'+
+    '<meta property="og:image" content="'+url+'media/share.jpg">\n'
+  html = replace(html,'</head>',meta+'</head>')
+  // Nihonbashi already provides its own signature, loading and failure states.
+  if (key==='nihonbashi') {
+    html = replace(html,'href="data:,"','href="./sprig.svg?v=branch"')
+    html = html.replaceAll('href="'+url+'"','href="../"')
+    copyFileSync(join(site,'media/sprig.svg'),join(work,'public/sprig.svg'))
+    writeFileSync(index,html)
+    return
+  }
+  let main = read(src)
   html = replace(html,'sprig.svg"','sprig.svg?v=branch"')
   copyFileSync(join(site,'media/sprig.svg'),join(work,'public/sprig.svg'))
   if (station) {
@@ -143,25 +159,19 @@ export function adapt(key,work) {
     main = replace(main,'status(String(e))',fail)
   }
   main = replace(main,/boot\(\)\.catch\(/,'if(Reflect.get(navigator,"gpu"))boot().catch(')
-  const name = station ? '自由が丘駅' : '銀座四丁目交差点'
-  const years = html.includes('>2027</button>') ? '2027年と2127年' : '2026年と2126年'
-  const meta = '<meta name="description" content="'+name+'の'+years+'を歩く、WebGPUによる3D作品。">\n'+
-    '<meta property="og:title" content="'+name+' — The Garden After Us">\n'+
-    '<meta property="og:url" content="'+url+key+'/">\n'+
-    '<meta property="og:image" content="'+url+'media/share.jpg">\n'
-  html = replace(html,'</head>',meta+'</head>')
   html = replace(html,'</body>',integration(key,credits)+'</body>')
   writeFileSync(index,html)
   writeFileSync(src,main)
 }
 
 export function collect(key,work,out) {
-  const dist = join(work,'dist')
+  const dist = join(work,key==='nihonbashi'?'quality/estuary':'dist')
   mkdirSync(out)
   for (const name of readdirSync(dist)) {
     if (/^(compare|review|pass\d+)$/.test(name)) continue
     cpSync(join(dist,name),join(out,name),{recursive:true,filter:path=>!['models/car.glb','models/human.glb'].some(retired=>path===join(dist,retired))})
   }
+  if (key==='nihonbashi') return
   copyFileSync(join(work,'LICENSE'),join(out,'LICENSE.txt'))
   if (key==='ginza') {
     const file = join(out,'CREDITS.txt')

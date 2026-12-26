@@ -15,7 +15,7 @@ export function candidates(repo, refs, base, branch) {
 if (import.meta.main) {
   const config=settings(), last=good().at(-1)
   for (const key of keys) {
-    const c=config[key], base=last?.sources[key].sha || c.baseline
+    const c=config[key], base=last?.sources[key]?.sha || c.baseline
     const refs=remoteRefs(c.repo)
     const info=candidates(c.repo,refs,base,c.branch)
     console.log(key,base,c.branch,info.state)

@@ -11,6 +11,7 @@
     "update:jiyugaoka": "node tools/update.mjs jiyugaoka",
     "update:ginza": "node tools/update.mjs ginza",
     "update:nihonbashi": "node tools/update.mjs nihonbashi",
+    "update:roppongi": "node tools/update.mjs roppongi",
     "update:all": "node tools/update.mjs all",
     "restore": "node tools/restore.mjs",
     "record": "node tools/record.mjs",

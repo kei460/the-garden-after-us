@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172825">
+  <title>六本木ヒルズ　2027 ｜ The Garden After Us</title>
+  <link rel="icon" href="./sprig.svg?v=branch">
+  <script>
+    (() => {
+      // Same return path when even the application module cannot load.
+      const fail = () => {
+        if (!document.body || !document.getElementById('garden-error')) {
+          document.addEventListener('DOMContentLoaded', fail, { once: true })
+          return
+        }
+        const panel = document.getElementById('garden-error')
+        if (!panel.hidden) return
+        if (!navigator.gpu) document.getElementById('garden-reason').textContent =
+          'この環境ではWebGPUを利用できません。3Dの探索にはWebGPU対応のPCブラウザをお使いください。トップでは両年代の風景を楽しめます。'
+        panel.hidden = false
+        for (const child of document.body.children) if (child !== panel) child.inert = true
+        panel.querySelector('a').focus()
+      }
+      document.addEventListener('garden-failed', fail)
+      window.addEventListener('error', e => {
+        if (!document.body?.classList.contains('ready') && (e.error || e.target?.tagName === 'SCRIPT')) fail()
+      }, true)
+      window.addEventListener('unhandledrejection', () => {
+        if (!document.body?.classList.contains('ready')) fail()
+      })
+    })()
+  </script>
+<style>#audio[data-state=waiting]{position:relative}#audio[data-state=waiting]:after{content:"";background:#f7cf88;border:1px solid #142723;border-radius:50%;width:6px;height:6px;position:absolute;bottom:6%;right:6%}</style>
+<meta name="description" content="六本木ヒルズの2027年と2127年を歩く、WebGPUによる3D作品。">
+<meta property="og:title" content="六本木ヒルズ — The Garden After Us">
+<meta property="og:url" content="https://kei460.github.io/the-garden-after-us/roppongi/">
+<meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
+  <script type="module" crossorigin src="./assets/index-C3luAA_-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Jb_FZG7d.css">
+</head>
+<body class="roppongi">
+  <canvas id="city" aria-label="六本木ヒルズの東京シティビュー。WASDで移動、Shiftで走る・歩くを切り替えます。ドラッグと矢印で見回し、スクロールでズーム、Tで年代を切り替えます。" tabindex="0"></canvas>
+<aside id="loading">
+  <div>
+    <div class="title" id="loading-title">ROPPONGI HILLS</div><div class="subtitle">The Garden After Us</div>
+    <div class="line" role="progressbar" aria-labelledby="loading-title" aria-valuenow="0"></div>
+    <div id="status" role="status"></div>
+  </div>
+</aside>
+<div id="hud">
+<header><div class="signature">
+        <span class="garden-branch" aria-hidden="true"></span>
+        <div><h1 class="title">ROPPONGI HILLS</h1><div class="subtitle" lang="en">The Garden After Us</div></div>
+        <div class="garden-links"><a class="places" href="../">場所を選び直す</a></div>
+      </div></header>
+<nav aria-label="年代と音"><div role="group" aria-label="年代"><button type="button" data-year="2027" aria-keyshortcuts="T" class="active" aria-pressed="true">2027</button><button type="button" data-year="2127" aria-keyshortcuts="T" aria-pressed="false">2127</button></div>
+  <button id="audio" type="button" aria-label="環境音" aria-pressed="true" aria-keyshortcuts="M" title="環境音をオフにする（M）">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <mask id="speaker-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <rect width="24" height="24" fill="white" stroke="none"/>
+        <path class="slash" pathLength="1" d="M3.5 3.5 20.5 20.5" stroke="black" stroke-width="4.6"/>
+      </mask>
+      <path mask="url(#speaker-gap)" d="M6.5 9.5H11L17 3.5V20.5L11 14.5H6.5Z"/>
+      <path class="slash" pathLength="1" d="M3.5 3.5 20.5 20.5"/>
+    </svg>
+  </button>
+</nav>
+<span id="year" aria-hidden="true"></span>
+<footer>
+<div class="location"><b>六本木ヒルズ</b><span>東京シティビュー</span></div>
+<div class="shortcuts">
+  <div>
+    <span><kbd>WASD</kbd>移動</span>
+    <span><kbd>Shift</kbd>走る/歩く</span>
+  </div>
+  <div>
+    <span><kbd>ドラッグ</kbd>カメラ</span>
+    <span><kbd>スクロール</kbd>ズーム</span>
+  </div>
+  <div>
+    <span><kbd>T</kbd>年代</span>
+    <span><kbd>R</kbd>初期位置</span>
+    <span><kbd>H</kbd>表示</span>
+  </div>
+</div>
+<section class="view-picker" aria-label="視点を移動">
+  <button type="button" id="view" aria-haspopup="menu" aria-controls="view-menu" aria-expanded="false">
+    <span id="view-label">自由に探索中</span>
+    <svg aria-hidden="true" viewBox="0 0 12 14"><path d="m3.4 5.4 2.6-2.6 2.6 2.6m-5.2 3.2 2.6 2.6 2.6-2.6"/></svg>
+  </button>
+  <div id="view-menu" role="menu" aria-label="視点を移動" hidden>
+    <button type="button" role="menuitemradio" value="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v4m-1 0h2l1 8q1 5 5 8h-3q-4-5-8 0H5q4-4 5-8zM8 14h8M9 10h6"/></svg>東京タワーを望む</button>
+    <button type="button" role="menuitemradio" value="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM12 3v18M3 9h18M5 14l2.5 3 2-3"/></svg>ガラスのそば</button>
+    <button type="button" role="menuitemradio" value="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16V6m18 10V6M2 13h20M3 7q9 9 18 0M3 19q2-2 4 0t4 0 4 0 5 0"/></svg>東京湾を望む</button>
+    <button type="button" role="menuitemradio" value="5"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V3h16v18M8 21V6l8-2v17zM12 12h1M2 21h20"/></svg>入口から</button>
+  </div>
+</section>
+</footer>
+</div>
+<div id="garden-loading"><a class="places" href="../">場所を選び直す</a></div>
+<div id="garden-error" role="alert" lang="ja" hidden>
+  <div>
+    <h1 lang="en">The Garden After Us</h1>
+    <p id="garden-reason">3Dの初期化に失敗しました。通信状態と、ブラウザのグラフィック アクセラレーションを確認してから再読み込みしてください。</p>
+    <div class="garden-links"><a class="places" href="../">場所を選び直す</a><a href="./CREDITS.txt" target="_blank" rel="noopener">クレジット ↗</a></div>
+  </div>
+</div>
+
+</body>
+</html>

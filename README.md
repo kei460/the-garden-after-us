@@ -2,17 +2,19 @@
 
 人間が去ったあと、街は庭になる。
 
-[入口](https://kei460.github.io/the-garden-after-us/) で写真にマウスを重ねるか、Tab キーで選ぶと、同じ場所の100年後を見られます。タッチ画面は写真左上の年で切り替えられます。[自由が丘駅](https://kei460.github.io/the-garden-after-us/jiyugaoka/)、[銀座四丁目交差点](https://kei460.github.io/the-garden-after-us/ginza/)、[日本橋](https://kei460.github.io/the-garden-after-us/nihonbashi/) は2027年から始まります。[100年後の日本橋](https://kei460.github.io/the-garden-after-us/nihonbashi/?year=2127) からも探索を始められます。
+[入口](https://kei460.github.io/the-garden-after-us/) で写真にマウスを重ねるか、Tab キーで選ぶと、同じ場所の100年後を見られます。タッチ画面は写真左上の年で切り替えられます。[自由が丘駅](https://kei460.github.io/the-garden-after-us/jiyugaoka/)、[銀座四丁目交差点](https://kei460.github.io/the-garden-after-us/ginza/)、[日本橋](https://kei460.github.io/the-garden-after-us/nihonbashi/)、[六本木ヒルズ](https://kei460.github.io/the-garden-after-us/roppongi/) は2027年から始まります。
+
+2127年から探索を始める場合は、[自由が丘駅](https://kei460.github.io/the-garden-after-us/jiyugaoka/?year=2127)、[銀座四丁目交差点](https://kei460.github.io/the-garden-after-us/ginza/?year=2127)、[日本橋](https://kei460.github.io/the-garden-after-us/nihonbashi/?year=2127)、[六本木ヒルズ](https://kei460.github.io/the-garden-after-us/roppongi/?year=2127)から場所を選んでください。
 
 ## 歩き方
 
-WebGPU 対応の PC ブラウザで、グラフィックアクセラレーションを有効にし、キーボードとマウスでお楽しみください。WASD で歩き、Shift を押すたびに走る・歩くが切り替わります。キーを離しても選んだ速さで移動します。自由が丘駅では東横線の3・4番線ホームを歩けます。
+WebGPU 対応の PC ブラウザで、グラフィックアクセラレーションを有効にし、キーボードとマウスでお楽しみください。WASD で歩き、Shift を押すたびに走る・歩くが切り替わります。Shift を離しても選んだ速さを保ち、移動キーを離すと減速して止まります。自由が丘駅では東横線の3・4番線ホームを歩けます。
 
 - ドラッグか矢印キーで見回し、スクロールでズームします。右下の一覧から視点を選べます。
-- T で2027年と2127年を往復し、R で今の年代のまま初期位置に戻ります。M で環境音、H で画面表示を切り替えます。
+- T で2027年と2127年を往復し、R で今の年代のまま初期位置に戻ります。M で環境音、H で画面表示を切り替えます。初回の音はオンです。自動再生が制限されているときは最初の操作で音が鳴ります。
 - 左上の「場所を選び直す」で入口に戻ります。
 
-実在の街をもとにした非公式の創作です。素材ごとに利用条件が異なります。[自由が丘の出典とライセンス](site/jiyugaoka/third-party.txt)、[銀座の出典・改変表示](site/ginza/CREDITS.txt)、[日本橋の出典・改変表示](site/nihonbashi/CREDITS.txt)、[車両の継承条件](site/ginza/models/cars/heritage.LICENSE.txt)、[歩行者モデルの表示](site/ginza/models/walk/NOTICE.md) を参照してください。入口の写真と共有画像は実際の描画から同一画角で撮影し、縮小・圧縮・組み合わせを行いました。
+実在の街をもとにした非公式の創作です。素材ごとに利用条件が異なります。[自由が丘の出典とライセンス](site/jiyugaoka/third-party.txt)、[銀座の出典・改変表示](site/ginza/CREDITS.txt)、[日本橋の出典・改変表示](site/nihonbashi/CREDITS.txt)、[六本木ヒルズの出典・改変表示](site/roppongi/CREDITS.txt)、[六本木ヒルズで使用した Three.js のライセンス](site/roppongi/THREE-LICENSE.txt)、[車両の継承条件](site/ginza/models/cars/heritage.LICENSE.txt)、[歩行者モデルの表示](site/ginza/models/walk/NOTICE.md) を参照してください。入口の写真と共有画像は実際の描画から同一画角で撮影し、縮小・圧縮・組み合わせを行いました。
 
 ## Mac で確認する
 
@@ -36,6 +38,7 @@ npm run versions
 npm run update:jiyugaoka
 npm run update:ginza
 npm run update:nihonbashi
+npm run update:roppongi
 npm run update:all
 ```
 
@@ -45,12 +48,14 @@ npm run update:all
 npm run update:jiyugaoka -- --sha="$STATION_SHA"
 npm run update:ginza -- --sha="$CROSSING_SHA"
 npm run update:nihonbashi -- --sha="$BRIDGE_SHA"
-npm run update:all -- --jiyugaoka="$STATION_SHA" --ginza="$CROSSING_SHA" --nihonbashi="$BRIDGE_SHA"
+npm run update:roppongi -- --sha="$ROPPONGI_SHA"
+npm run update:all -- --jiyugaoka="$STATION_SHA" --ginza="$CROSSING_SHA" --nihonbashi="$BRIDGE_SHA" --roppongi="$ROPPONGI_SHA"
 ```
 
-1. 直近の検証済み版、公開用 main、稼働中の Pages デプロイを照合します。`versions` は全リモートブランチを取得し、親子関係と差分の概要を出します。変更内容、統合状況、PR も確認してください。自由が丘は WebGPU 版が対象です。参照先の移行が必要なら `JIYUGAOKA_BRANCH`、`GINZA_BRANCH`、`NIHONBASHI_BRANCH` または候補の設定ファイルを指す `GARDEN_SOURCES` で一時指定し、検証済みになってから設定を変更します。
+1. 直近の検証済み版、公開用 main、稼働中の Pages デプロイを照合します。`versions` は全リモートブランチを取得し、親子関係と差分の概要を出します。変更内容、統合状況、PR も確認してください。自由が丘は WebGPU 版が対象です。参照先の移行が必要なら `JIYUGAOKA_BRANCH`、`GINZA_BRANCH`、`NIHONBASHI_BRANCH`、`ROPPONGI_BRANCH` または候補の設定ファイルを指す `GARDEN_SOURCES` で一時指定し、検証済みになってから設定を変更します。
 2. 更新は指定リモート上のコミットを一時展開し、公開用の導線とエラー案内を組み込み、ロックファイルどおりに `npm ci` と `npm run build` を実行します。既存の dist は利用しません。作品の比較資料と開発専用の表示は除外します。新規素材は出典を確認し、必要に応じて `tools/required.json`、`tools/adapt.mjs`、検査を見直します。
    自由が丘では作品側のカメラ設定を使い、開始時と R キーで復帰したときの構図を入口の画像と照合します。一時コピーに管理者の設定フォルダの `jiyugaoka-evening.patch` を適用し、Chrome で2027年の夕景の間接光を再計算します。差分が適用できなくなった場合は、夕景と2127年の昼光をそれぞれ確認し、差分を更新してください。
+   日本橋は `quality/estuary/`、六本木ヒルズは `dist/` から収集します。画面表示中、読み込み中、エラー時の3つの戻り先とファビコンを揃え、六本木ヒルズの地形・湾岸・道路データ、表面素材、出典と Three.js のライセンスを検査します。
 3. 一括更新では、全作品の準備と検査がそろうまで配信フォルダを変更しません。更新だけでは push されません。同じ成果物なら再公開も不要です。
 4. `npm test`、`npm run validate`、`npm run preview` を実行します。PC、狭い画面、タッチ、Tab、往復フェード、動きを減らす設定、案内の Esc を確認します。トップの通信に作品データが含まれないことを確認します。各作品で起動、直接アクセス、再読込、各作品の開始年、歩行、視点、音、年代の往復、3・4番線の歩行範囲と列車、交差点と交通、日本橋の浅瀬と蓮、Shift 切替、読み込み表示、クレジット、入口への復帰を確認します。非対応時の案内、Console と Network も確認します。
 5. 公開の依頼があるときは、差分、容量、素材条件、個人情報、非公開パス、対象外の作品を点検します。公開可能なファイルだけを明示的に stage し、`git diff --cached --stat` と内容を確認して main に commit し、`git push origin main` を実行します。公式 Actions が site のみを検査・配信します。手動実行は main の Pages ワークフローから行えます。
@@ -77,10 +82,11 @@ npm run check:remote
 npm run restore -- jiyugaoka
 npm run restore -- ginza
 npm run restore -- nihonbashi
+npm run restore -- roppongi
 npm run restore -- site
 ```
 
-上から自由が丘のみ、銀座のみ、日本橋のみ、全配信ファイルの復旧です。必要な1つを実行し、`git diff --stat -- site` とプレビューで試せます。ツールや Git 履歴は保持されます。初回公開などで前の正常版がないときは停止します。
+上から自由が丘のみ、銀座のみ、日本橋のみ、六本木のみ、全配信ファイルの復旧です。2作品・3作品だった時点への復旧は、当時の入口や写真も含めて `site` 単位で行います。必要な1つを実行し、`git diff --stat -- site` とプレビューで試せます。ツールや Git 履歴は保持されます。初回公開などで前の正常版がないときは停止します。
 
 検証前の不具合版から戻すときだけ、公開中の問題のある SHA と HEAD が一致し、後続の更新がないことを確認したうえで `GARDEN_EXPECTED_HEAD="$BAD_SHA" npm run restore -- ginza "$GOOD_SHA"` のように、記録済みの完全な公開 SHA を明示します。復旧範囲を検証して新しいコミットとして配信し、上記と同じ照合と記録を行います。履歴の削除や force push は行いません。
 

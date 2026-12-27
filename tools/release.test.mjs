@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { cpSync, renameSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { transaction, git, read, select } from './lib.mjs'
+import { transaction, git, read, select, pins, targets, site } from './lib.mjs'
 import { candidates } from './versions.mjs'
 import { previous, extract } from './restore.mjs'
 import { required, workCheck } from './validate.mjs'
@@ -143,4 +143,78 @@ test('Validation or local record failure rolls back both staged directories',t=>
     assert.throws(()=>transaction('all',update,check,complete,dir),/abort/)
     assert.deepEqual(values(),before)
   }
+})
+
+test('A four-work selection accepts only complete, unambiguous revisions',()=>{
+  const names=['jiyugaoka','ginza','nihonbashi','roppongi']
+  assert.deepEqual(targets('all'),names)
+  const full=names.map((_,i)=>String(i+1).repeat(40))
+  const options=names.map((k,i)=>'--'+k+'='+full[i])
+  assert.deepEqual(Object.values(pins('all',options)),full)
+  assert.deepEqual(pins('roppongi',['--sha='+full[3]]),{roppongi:full[3]})
+  assert.throws(()=>pins('ginza',[options[3]]))
+  assert.throws(()=>pins('roppongi',['--sha='+full[3],options[3]]))
+  assert.throws(()=>pins('all',[...options,options[3]]))
+  assert.throws(()=>pins('all',['--roppongi=abcdef0']))
+  assert.throws(()=>pins('all',['--sha='+full[0]]))
+})
+
+test('A fourth build cannot partially replace the gallery. Two, three and four works restore independently',t=>{
+  const {repo,dir,base,write,commit,values}=fixture(t)
+  const bridge=join(dir,'nihonbashi','index.html'),tower=join(dir,'roppongi','index.html')
+  const restore=(name,sha)=>transaction(name,(k,out,w)=>extract(repo,sha,k,out,w),noop,noop,dir)
+  write('nihonbashi','n0')
+  const third=commit()
+  const fail=()=>{throw Error('abort')}
+  for (const [build,check,complete] of [
+    [(k,out)=>k==='roppongi'?fail():update(k,out),noop,noop],
+    [update,fail,noop],[update,noop,fail]
+  ]) {
+    assert.throws(()=>transaction('all',build,check,complete,dir),/abort/)
+    assert.deepEqual(values(),['top','j0','g0'])
+    assert.equal(read(bridge),'n0')
+    assert(!existsSync(tower))
+  }
+  transaction('all',update,noop,noop,dir)
+  const fourth=commit()
+  assert.equal(read(tower),'new-roppongi')
+  const unchanged=values()
+  transaction('roppongi',(k,out)=>put(out,'index.html','r2'),noop,noop,dir)
+  assert.equal(read(tower),'r2')
+  restore('roppongi',fourth)
+  assert.equal(read(tower),'new-roppongi')
+  assert.deepEqual(values(),unchanged)
+  assert.equal(read(bridge),'new-nihonbashi')
+  restore('site',third)
+  assert(!existsSync(tower))
+  assert.equal(read(bridge),'n0')
+  restore('site',base)
+  assert(!existsSync(bridge)&&!existsSync(tower))
+  restore('site',fourth)
+  assert.equal(read(tower),'new-roppongi')
+  assert.equal(read(bridge),'new-nihonbashi')
+  assert.equal(git(repo,'rev-parse','HEAD'),fourth)
+})
+
+test('The observation deck needs its models, textures, code and both notices',t=>{
+  const installed=join(site,'roppongi')
+  if (!existsSync(installed)) {
+    assert(!read(join(site,'index.html')).includes('href="./roppongi/"'),'Missing work in the live gallery')
+    return
+  }
+  const temp=mkdtempSync(join(tmpdir(),'garden-deck-'))
+  t.after(()=>rmSync(temp,{recursive:true,force:true}))
+  const dir=join(temp,'work'),missing=join(temp,'missing')
+  cpSync(installed,dir,{recursive:true})
+  const check=()=>workCheck('roppongi',dir)
+  const files=check()
+  for(const file of files){
+    const path=join(dir,file.path)
+    renameSync(path,missing)
+    try { assert.throws(check,'Accepted a missing file: '+file.path) }
+    finally { renameSync(missing,path) }
+  }
+  assert.deepEqual(check(),files)
+  put(dir,'THREE-LICENSE.txt','Incomplete notice')
+  assert.throws(check,/three/)
 })

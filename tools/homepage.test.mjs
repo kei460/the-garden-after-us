@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { root } from './lib.mjs'
@@ -20,6 +20,13 @@ test('The gallery and the filmed homepage each require their own complete manife
   const three=movie+'<a href="./nihonbashi/"></a><a href="./nihonbashi/CREDITS.txt"></a>'
   const expanded=[...filmed,'media/nihonbashi-2027.webp','media/nihonbashi-2127.webp']
   checkFront(three,expanded)
+  const tower='<a href="./roppongi/"></a><a href="./roppongi/CREDITS.txt"></a><a href="./roppongi/THREE-LICENSE.txt"></a>'
+  const four=[...expanded,'media/roppongi-2027.webp','media/roppongi-2127.webp']
+  checkFront(three+tower,four)
+  for (const path of four) assert.throws(()=>checkFront(three+tower,four.filter(f=>f!==path)))
+  assert.throws(()=>checkFront(three,four))
+  assert.throws(()=>checkFront(three+tower.replace('THREE-LICENSE.txt','missing'),four))
+  assert.throws(()=>checkFront(movie+tower,four.filter(f=>!f.includes('nihonbashi'))))
   assert.throws(()=>checkFront(three,filmed))
   assert.throws(()=>checkFront(movie,expanded))
   assert.throws(()=>checkFront(three,expanded.slice(0,-1)))
@@ -27,6 +34,19 @@ test('The gallery and the filmed homepage each require their own complete manife
   for (const path of filmed) assert.throws(() => checkFront(movie,filmed.filter(name => name !== path)))
   for (const file of ['media/take.mp4','media/frame.png','media/source.mov','other.js']) {
     assert.throws(() => checkFront(movie,[...filmed,file]))
+  }
+})
+
+test('The four-work homepage keeps all credit links available without scripts', t => {
+  const html = readFileSync(join(root,'site','index.html'),'utf8')
+  if (!html.includes('href="./roppongi/"')) return t.skip('Earlier gallery')
+  const links = body => Array.from(body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g),m=>m[1]).sort()
+  const dialog = html.match(/<dialog id="credits"[^>]*>([\s\S]*?)<\/dialog>/)[1]
+  const fallback = html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]
+  assert.deepEqual(links(fallback),links(dialog))
+  for (const path of ['jiyugaoka/third-party.txt','ginza/CREDITS.txt','nihonbashi/CREDITS.txt',
+    'roppongi/CREDITS.txt','roppongi/THREE-LICENSE.txt','media/cormorant-license.txt']) {
+    assert(links(dialog).includes('./'+path))
   }
 })
 

@@ -116,8 +116,16 @@ function stationEntrance(work) {
   // Keep the studs and both parts of the inner rib parallel to the tracks.
   // The cross-platform strips at the stair landings stay in place.
   const deck = join(work,'src/deck.ts')
-  let paving = replace(read(deck),/^[ \t]*\/\/ Step towards the door[^\n]*\n[ \t]*const recess=[^\n]+\n/m,'')
-  for (const x of ['3.18','2.997','2.992']) {
+  const current = read(deck)
+  const offsets = ['3.18','2.997','2.992']
+  // New station builds keep the entire strip straight in the source.
+  if (/^\s*const recess\s*=\s*0\s*;?\s*$/m.test(current)) {
+    for (const x of offsets) assert(current.includes('('+x+'+recess)*sign'),'Check the straight tactile strip')
+    return
+  }
+  if (offsets.every(x=>current.includes(x+'*sign')) && !current.includes('+recess')) return
+  let paving = replace(current,/^[ \t]*\/\/ Step towards the door[^\n]*\n[ \t]*const recess=[^\n]+\n/m,'')
+  for (const x of offsets) {
     paving = replace(paving,'('+x+'+recess)*sign',x+'*sign')
   }
   writeFileSync(deck,paving)
@@ -128,17 +136,19 @@ export function adapt(key,work) {
   const credits = creditFile[key]
   const index = join(work,'index.html'), src = join(work,'src/main.ts')
   let html = read(index)
-  const name = key==='nihonbashi' ? '日本橋' : station ? '自由が丘駅' : '銀座四丁目交差点'
-  const years = key==='nihonbashi' || html.includes('>2027</button>') ? '2027年と2127年' : '2026年と2126年'
+  const integrated = key==='nihonbashi' || key==='roppongi'
+  const name = {jiyugaoka:'自由が丘駅',ginza:'銀座四丁目交差点',nihonbashi:'日本橋',roppongi:'六本木ヒルズ'}[key]
+  const years = integrated || html.includes('>2027</button>') ? '2027年と2127年' : '2026年と2126年'
   const meta = '<meta name="description" content="'+name+'の'+years+'を歩く、WebGPUによる3D作品。">\n'+
     '<meta property="og:title" content="'+name+' — The Garden After Us">\n'+
     '<meta property="og:url" content="'+url+key+'/">\n'+
     '<meta property="og:image" content="'+url+'media/share.jpg">\n'
   html = replace(html,'</head>',meta+'</head>')
-  // Nihonbashi already provides its own signature, loading and failure states.
-  if (key==='nihonbashi') {
+  // These works provide their own signature, loading and failure states.
+  if (integrated) {
     html = replace(html,'href="data:,"','href="./sprig.svg?v=branch"')
     html = html.replaceAll('href="'+url+'"','href="../"')
+    assert.equal(html.match(/href="\.\.\/">場所を選び直す/g)?.length,3)
     copyFileSync(join(site,'media/sprig.svg'),join(work,'public/sprig.svg'))
     writeFileSync(index,html)
     return
@@ -171,7 +181,7 @@ export function collect(key,work,out) {
     if (/^(compare|review|pass\d+)$/.test(name)) continue
     cpSync(join(dist,name),join(out,name),{recursive:true,filter:path=>!['models/car.glb','models/human.glb'].some(retired=>path===join(dist,retired))})
   }
-  if (key==='nihonbashi') return
+  if (key==='nihonbashi'||key==='roppongi') return
   copyFileSync(join(work,'LICENSE'),join(out,'LICENSE.txt'))
   if (key==='ginza') {
     const file = join(out,'CREDITS.txt')

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const site = join(root,'site')
-export const keys = ['jiyugaoka','ginza','nihonbashi']
+export const keys = ['jiyugaoka','ginza','nihonbashi','roppongi']
 export const local = resolve(root,process.env.GARDEN_LOCAL || '../.local')
 export const history = join(local,'releases.jsonl')
 export const url = 'https://kei460.github.io/the-garden-after-us/'
@@ -17,11 +17,23 @@ export const json = file => JSON.parse(read(file))
 export const git = (cwd,...args) => execFileSync('git',args,{cwd,encoding:'utf8',maxBuffer:16*1024*1024}).trim()
 export function targets(scope) {
   if (scope === 'all') return [...keys]
-  assert(keys.includes(scope),'Specify jiyugaoka, ginza, nihonbashi or all')
+  assert(keys.includes(scope),'Specify '+keys.join(', ')+' or all')
   return [scope]
+}
+export function pins(scope,args) {
+  const selected = targets(scope), result = {}
+  for (const arg of args) {
+    const m=arg.match(/^--([a-z]+)=([a-f0-9]{40})$/)
+    assert(m,'Use --sha=FULL_SHA or --NAME=FULL_SHA')
+    const name=m[1]==='sha' && selected.length===1 ? selected[0] : m[1]
+    assert(selected.includes(name) && !Object.hasOwn(result,name),'Unexpected or duplicate revision for '+name)
+    result[name]=m[2]
+  }
+  return result
 }
 export function settings() {
   const configs = json(process.env.GARDEN_SOURCES || join(local,'sources.json'))
+  assert.deepEqual(Object.keys(configs).sort(),[...keys].sort(),'Check the local work configuration')
   for (const k of keys) {
     const c = configs[k]
     c.repo = resolve(root,c.repo)

@@ -173,5 +173,21 @@
     "textures/kloppenheim_03_puresky_2k.hdr",
     "textures/winter-light.bin",
     "third-party.txt"
+  ],
+  "roppongi": [
+    "CREDITS.txt",
+    "THREE-LICENSE.txt",
+    "crossing.bin",
+    "harbour.bin",
+    "minato.bin",
+    "sprig.svg",
+    "surface/grain.jpg",
+    "surface/humus.webp",
+    "surface/moss.webp",
+    "surface/oxide.webp",
+    "surface/slab.webp",
+    "surface/timber.jpg",
+    "surface/veneer.webp",
+    "surface/wear.jpg"
   ]
 }

@@ -2,18 +2,13 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync } from 'node:fs'
-import { settings, targets, ancestor, remoteRefs, select, archive, operation, transaction, good, site, log, save, read, git, local } from './lib.mjs'
+import { settings, targets, pins, ancestor, remoteRefs, select, archive, operation, transaction, good, site, log, save, read, git, local } from './lib.mjs'
 import { adapt, collect } from './adapt.mjs'
 import { workCheck, digest } from './validate.mjs'
 
 const scope=process.argv[2]
 const selected=targets(scope)
-const args=process.argv.slice(3)
-const options = Object.fromEntries(args.map(a=>{
-  const m=a.match(/^--(sha|jiyugaoka|ginza|nihonbashi)=([a-f0-9]{40})$/)
-  assert(m && (selected.includes(m[1]) || (m[1]==='sha' && selected.length===1)), 'Use --sha=FULL_SHA or --NAME=FULL_SHA')
-  return [m[1],m[2]]
-}))
+const options = pins(scope,process.argv.slice(3))
 
 operation(scope,id=>{
   const config=settings(), previous=good().at(-1)
@@ -23,7 +18,7 @@ operation(scope,id=>{
       if (previous && (previous.sums[k] || existsSync(join(site,k)))) assert.equal(digest(workCheck(k,join(site,k))),previous.sums[k],'Unrelated changes in '+k)
       continue
     }
-    const c=config[k], pin=options[k] || options.sha
+    const c=config[k], pin=options[k]
     sources[k]=select(c,remoteRefs(c.repo),pin)
     const base=previous?.sources[k]?.sha || c.baseline
     if (base && !pin) assert(ancestor(c.repo,base,sources[k].sha),'Review divergent history for '+k)
@@ -34,7 +29,7 @@ operation(scope,id=>{
   transaction(scope,(k,out,work)=>{
     const c=config[k]
     const tree=sources[k].sha+(c.source==='.'?'':':'+c.source)
-    archive(c.repo,tree,work,k==='nihonbashi'
+    archive(c.repo,tree,work,k==='nihonbashi'||k==='roppongi'
       ? ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','src','public']
       : [':!dist',':!node_modules'])
     assert(existsSync(join(work,'package-lock.json')))

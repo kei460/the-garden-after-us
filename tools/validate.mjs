@@ -52,7 +52,8 @@ export function digest(list) {
 }
 export function workCheck(key,dir) {
   const list = scan(dir)
-  const expected = new Set(['index.html','LICENSE.txt',...required[key]])
+  const expected = new Set(['index.html',...required[key]])
+  if (key!=='roppongi') expected.add('LICENSE.txt')
   const html = read(join(dir,'index.html'))
   const entry = html.match(/<script [^>]*src="\.\/(assets\/index-[\w-]+\.js)"/)
   assert(entry,'Missing entry module')
@@ -70,6 +71,10 @@ export function workCheck(key,dir) {
   }
   for (const {path} of list) {
     if (expected.delete(path)) continue
+    if (key==='roppongi') {
+      assert(/^assets\/(?:index-[\w-]+\.(?:js|css)|engine-[\w-]+\.js)$/.test(path),'Review new asset '+path)
+      continue
+    }
     if (key==='nihonbashi' && /^assets\/engine-[\w-]+\.js$/.test(path)) continue
     assert(/^assets\/(index|three-(core|renderer|tsl)|basis_transcoder)-[\w-]+\.(js|css|wasm)$/.test(path),'Review new asset '+path)
   }
@@ -77,11 +82,35 @@ export function workCheck(key,dir) {
   assert.match(html,/href="\.\.\/">場所を選び直す/)
   assert.match(html,/id="garden-error"/)
   assert(!/(?:compare|review|pass\d+)\//.test(html))
-  assert.match(read(join(dir,'third-party.txt')),/Copyright \(c\) 2026 norio/)
-  if (key==='nihonbashi') {
+  if (key!=='roppongi') assert.match(read(join(dir,'third-party.txt')),/Copyright \(c\) 2026 norio/)
+  if (key==='nihonbashi'||key==='roppongi') {
     assert.equal(html.match(/href="\.\.\/">場所を選び直す/g)?.length,3)
     for (const year of [2027,2127]) assert(html.includes('data-year="'+year+'"'))
     assert.equal(list.filter(f=>/^assets\/engine-[\w-]+\.js$/.test(f.path)).length,1)
+  }
+  if (key==='roppongi') {
+    assert.match(html,/id="garden-loading"/)
+    assert.match(html,/id="audio"/)
+    assert(html.includes('href="./CREDITS.txt"'))
+    assert(html.includes('href="./sprig.svg?v=branch"'))
+    const assets=list.filter(f=>f.path.startsWith('assets/'))
+    assert.equal(assets.length,3,'Expected one module, one engine and one stylesheet')
+    const engine=assets.find(f=>f.path.startsWith('assets/engine-'))
+    const bundle=read(join(dir,entry[1]))
+    assert(bundle.includes(engine.path.slice('assets/'.length)),'Engine import missing')
+    assert(assets.some(f=>f.path.endsWith('.css') && html.includes('./'+f.path)),'Stylesheet missing')
+    for (const file of required[key]) {
+      if (file.endsWith('.bin')) {
+        assert(bundle.includes(file.slice(0,-4)) && lstatSync(join(dir,file)).size>1024,'Check model '+file)
+      }
+      if (file.startsWith('surface/')) assert(bundle.includes(file.slice(8)),'Check texture '+file)
+    }
+    const credits=read(join(dir,'CREDITS.txt'))
+    for (const item of ['PLATEAU','国土数値情報','Poly Haven','CC0','Three.js','THREE-LICENSE.txt']) assert(credits.includes(item))
+    const license=read(join(dir,'THREE-LICENSE.txt'))
+    assert.match(license,/three\.js authors/)
+    assert.match(license,/Permission is hereby granted/)
+  } else if (key==='nihonbashi') {
     const credits = read(join(dir,'CREDITS.txt'))
     for (const item of ['PLATEAU','CC BY 4.0','Microsoft','CARLA','100STYLE','Basis Universal']) assert(credits.includes(item))
     assert.equal(json(join(dir,'models/walk/rig.json')).persons.length,8)
@@ -104,15 +133,20 @@ export function workCheck(key,dir) {
 export function checkFront(html, paths) {
   // A site restored from before the film has just the original gallery.
   const expected = /<video\b/i.test(html) ? [...front,...film] : [...front]
-  if (html.includes('href="./nihonbashi/"')) {
-    expected.push('media/nihonbashi-2027.webp','media/nihonbashi-2127.webp')
-    assert(html.includes('href="./nihonbashi/CREDITS.txt"'))
+  for (const k of ['nihonbashi','roppongi']) {
+    if (!html.includes('href="./'+k+'/"')) continue
+    expected.push('media/'+k+'-2027.webp','media/'+k+'-2127.webp')
+    assert(html.includes('href="./'+k+'/CREDITS.txt"'))
+  }
+  if (html.includes('href="./roppongi/"')) {
+    assert(html.includes('href="./nihonbashi/"'))
+    assert(html.includes('href="./roppongi/THREE-LICENSE.txt"'))
   }
   assert.deepEqual([...paths].sort(),expected.sort())
 }
 export function validate(dir=site) {
-  // Historical two-work releases must match their own gallery and file set.
-  const works = keys.filter(k=>k!=='nihonbashi' || existsSync(join(dir,k)))
+  // Validate older two- and three-work galleries against their own manifests.
+  const works = keys.filter(k=>k==='jiyugaoka' || k==='ginza' || existsSync(join(dir,k)))
   for (const key of works) workCheck(key,join(dir,key))
   const files = scan(dir)
   const top = files.filter(f=>!keys.includes(f.path.split('/')[0]))

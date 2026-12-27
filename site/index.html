@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>The Garden After Us</title>
-  <meta name="description" content="人間が去ったあと、街は庭になる。自由が丘駅、銀座四丁目交差点、日本橋。2027年と2127年、同じ場所のふたつの時間を歩く3D作品。">
+  <meta name="description" content="人間が去ったあと、街は庭になる。自由が丘駅、銀座四丁目交差点、日本橋、六本木ヒルズ。2027年と2127年、同じ場所のふたつの時間を歩く3D作品。">
   <meta name="theme-color" content="#f3f2ec">
   <link rel="canonical" href="https://kei460.github.io/the-garden-after-us/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="The Garden After Us">
-  <meta property="og:description" content="人間が去ったあと、街は庭になる。自由が丘駅、銀座四丁目交差点、日本橋の今と、100年後を歩く。">
+  <meta property="og:description" content="人間が去ったあと、街は庭になる。自由が丘駅、銀座四丁目交差点、日本橋、六本木ヒルズの今と、100年後を歩く。">
   <meta property="og:url" content="https://kei460.github.io/the-garden-after-us/">
   <meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="./media/sprig.svg?v=branch">
   <link rel="preload" as="font" href="./media/cormorant-normal.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./media/cormorant-italic.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./garden.css?v=f518e7945712">
+  <link rel="stylesheet" href="./garden.css?v=b5e190c12302">
   <script defer src="./garden.js"></script>
 </head>
 <body>
@@ -108,19 +108,35 @@
           <button aria-pressed="true">2027</button><button aria-pressed="false">2127</button>
         </div>
       </article>
+      <article>
+        <a class="visit" href="./roppongi/" aria-label="六本木ヒルズを探索する">
+          <div class="scene">
+            <img src="./media/roppongi-2027.webp?v=71fea65ce8c8" width="1440" height="900" decoding="async" fetchpriority="low" alt="六本木ヒルズの展望台から望む東京タワーと都心の街並み">
+            <img src="./media/roppongi-2127.webp?v=82ca66c124c9" class="later" width="1440" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="">
+            <span class="date" aria-hidden="true"><span>2027</span><span>2127</span></span>
+          </div>
+          <div class="caption">
+            <h3><span lang="en">Roppongi Hills</span>六本木ヒルズ</h3>
+            <span class="enter">探索する<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
+          </div>
+        </a>
+        <div class="switch" role="group" aria-label="六本木ヒルズのプレビュー">
+          <button aria-pressed="true">2027</button><button aria-pressed="false">2127</button>
+        </div>
+      </article>
     </div>
   </main>
   <footer>
     <i lang="en">The Garden After Us</i>
     <button aria-controls="credits" aria-haspopup="dialog">クレジット</button>
-    <noscript><a href="./jiyugaoka/third-party.txt">自由が丘駅の出典</a>　<a href="./ginza/CREDITS.txt">銀座の出典</a>　<a href="./nihonbashi/CREDITS.txt">日本橋の出典</a></noscript>
+    <noscript><a href="./jiyugaoka/third-party.txt">自由が丘駅の出典</a>　<a href="./ginza/CREDITS.txt">銀座の出典</a>　<a href="./nihonbashi/CREDITS.txt">日本橋の出典</a>　<a href="./roppongi/CREDITS.txt">六本木ヒルズの出典</a>　<a href="./roppongi/THREE-LICENSE.txt">Three.js のライセンス</a>　<a href="./media/cormorant-license.txt">書体のライセンス</a></noscript>
   </footer>
   <dialog id="about" aria-labelledby="about-title">
     <form method="dialog"><button aria-label="閉じる">×</button></form>
     <h2 id="about-title">この作品について</h2>
     <p>いつものホームに、電車が来なくなったら。信号を待つ人のいない交差点に、どんな木が育つだろう。</p>
     <p>冒頭の映像では、夕暮れの車窓を蔦が覆い、銀座の時計に差す光がふたたび車窓へ戻ります。</p>
-    <p>自由が丘駅、銀座四丁目交差点、日本橋を歩きながら、同じ場所で100年先の景色に切り替えられます。足もとの小さな草や、橋の上で水面に揺れる蓮にも目を向けてみてください。</p>
+    <p>自由が丘駅、銀座四丁目交差点、日本橋、六本木ヒルズを歩きながら、同じ場所で100年先の景色に切り替えられます。足もとの小さな草や、橋の上で水面に揺れる蓮にも目を向けてみてください。六本木の展望台からは、東京湾まで見渡せます。</p>
     <p>街並みは実在の場所をもとに再構成しています。2127年の風景は想像で描いたものです。</p>
   </dialog>
   <dialog id="credits" aria-labelledby="credits-title">
@@ -130,6 +146,8 @@
       <li><a href="./jiyugaoka/third-party.txt" target="_blank" rel="noopener">自由が丘駅の素材とライセンス ↗</a></li>
       <li><a href="./ginza/CREDITS.txt" target="_blank" rel="noopener">銀座の素材とライセンス ↗</a></li>
       <li><a href="./nihonbashi/CREDITS.txt" target="_blank" rel="noopener">日本橋の素材とライセンス ↗</a></li>
+      <li><a href="./roppongi/CREDITS.txt" target="_blank" rel="noopener">六本木ヒルズの素材とライセンス ↗</a></li>
+      <li><a href="./roppongi/THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js のライセンス（六本木ヒルズ） ↗</a></li>
       <li><a href="./media/cormorant-license.txt" target="_blank" rel="noopener">Cormorant Garamond のライセンス ↗</a></li>
     </ul>
   </dialog>

@@ -1,0 +1,28 @@
+The Garden After Us 04　六本木ヒルズ展望台
+
+地理データ
+国土交通省「3D都市モデル（Project PLATEAU）」を加工して作成。
+2025年度の東京都港区・中央区・江東区の CityGML を使用。建物の外周、標高、道路、橋の一部を抽出し、簡略化、座標変換、統合および補作。現況・将来の描写と測量の用途には適しません。
+https://www.geospatial.jp/ckan/dataset/plateau-13103-minato-ku-2025
+https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025
+https://www.geospatial.jp/ckan/dataset/plateau-13108-koto-ku-2025
+https://www.mlit.go.jp/plateau/site-policy/
+https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+
+国土交通省「国土数値情報（行政区域データ）」（2025年1月1日、東京都・千葉県・神奈川県）を加工して海岸の近似形状を作成。
+原データの表示　測量法に基づく国土地理院長承認（複製）R 6JHf 503
+https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html
+https://nlftp.mlit.go.jp/ksj/other/agreement.html
+https://creativecommons.org/licenses/by/4.0/
+
+表面素材
+Poly Haven　CC0　https://polyhaven.com/license
+Fine Grained Wood — Rob Tuytel　https://polyhaven.com/a/fine_grained_wood
+Concrete Moss — Rob Tuytel　https://polyhaven.com/a/concrete_moss
+Concrete Floor Worn 001 — Dimitrios Savva and Rico Cilliers　https://polyhaven.com/a/concrete_floor_worn_001
+Forest Floor — eye-candy.xyz　https://polyhaven.com/a/forest_floor
+Rusty Metal 04 — Amal Kumar　https://polyhaven.com/a/rusty_metal_04
+木の色・法線・粗さと、他4種の色画像を解像度や形式を調整して使用。
+
+Three.js　MIT　同梱の THREE-LICENSE.txt を参照。
+本作は独立したフィクションです。施設の公式案内ではありません。

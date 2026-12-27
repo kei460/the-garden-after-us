@@ -6,18 +6,19 @@
 <title>The Garden After Us — Jiyūgaoka</title>
 <link rel="icon" href="./sprig.svg?v=branch">
 <meta name="theme-color" content="#192620">
+<style>#audio[data-state=waiting]{position:relative}#audio[data-state=waiting]:after{content:"";background:#f7cf88;border:1px solid #142723;border-radius:50%;width:6px;height:6px;position:absolute;bottom:6%;right:6%}</style>
 <meta name="description" content="自由が丘駅の2027年と2127年を歩く、WebGPUによる3D作品。">
 <meta property="og:title" content="自由が丘駅 — The Garden After Us">
 <meta property="og:url" content="https://kei460.github.io/the-garden-after-us/jiyugaoka/">
 <meta property="og:image" content="https://kei460.github.io/the-garden-after-us/media/share.jpg">
-  <script type="module" crossorigin src="./assets/index-DHKdD6Rx.js"></script>
+  <script type="module" crossorigin src="./assets/index-Cp-gVP8A.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-core-DakpBChK.js">
   <link rel="modulepreload" crossorigin href="./assets/three-tsl-Bn-U-jjm.js">
   <link rel="modulepreload" crossorigin href="./assets/three-renderer-D_YN5V6J.js">
   <link rel="stylesheet" crossorigin href="./assets/index-DHeo54_D.css">
 </head>
 <body class="jiyugaoka">
-<canvas aria-label="自由が丘駅。WASDで移動。Shiftを押すたびに走る・歩くを切り替えます。ドラッグでカメラ操作、スクロールでズーム、Tで年代を切り替えます。"></canvas>
+<canvas aria-description="上下の矢印と3人の図記号はエレベーターを示します。" aria-label="自由が丘駅。WASDで移動。Shiftを押すたびに走る・歩くを切り替えます。ドラッグでカメラ操作、スクロールでズーム、Tで年代を切り替えます。"></canvas>
 <aside id="loading">
   <div>
     <div class="title" id="loading-title">JIYŪGAOKA</div><div class="subtitle">The Garden After Us</div>
@@ -33,7 +34,7 @@
       </div></header>
 <nav aria-label="年代と音">
   <div role="group" aria-label="年代"><button data-year="2027" aria-keyshortcuts="T">2027</button><button data-year="2127" aria-keyshortcuts="T">2127</button></div>
-  <button id="audio" type="button" aria-label="環境音" aria-pressed="false" aria-keyshortcuts="M" title="環境音をオンにする（M）">
+  <button id="audio" type="button" aria-label="環境音" aria-pressed="true" aria-keyshortcuts="M" title="環境音をオフにする（M）">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <mask id="speaker-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
         <rect width="24" height="24" fill="white" stroke="none"/>

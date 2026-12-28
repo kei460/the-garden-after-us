@@ -10,6 +10,7 @@
   font-display:swap;
 }
 :root{
+  scrollbar-gutter:stable;
   --paper:#f3f2ec;
   --ink:#202b26;
   --roman:Cormorant,Baskerville,"Palatino Linotype","Times New Roman",serif;
@@ -94,13 +95,13 @@ button{background:none;border:0;border-radius:0;padding:0;font:inherit;letter-sp
 .sprig{display:block;width:clamp(76px,6.35vw,112px);height:auto;filter:brightness(0) invert(1)}
 .title{align-self:center;padding-block:.8em .45em}
 h1{
-  font:400 min(8.97vw,16svh,14rem)/.936 var(--roman);
+  font:italic 400 min(8.97vw,16svh,14rem)/.936 var(--roman);
   letter-spacing:-.049em;
   margin-left:-.025em;
   white-space:nowrap;
   font-kerning:normal;
 }
-h1 i{display:block;letter-spacing:-.05em;padding-left:.035em}
+h1 span{display:block;letter-spacing:-.05em;padding-left:.035em}
 .title p{
   margin-top:clamp(31px,3vw,66px);
   font-size:clamp(1.0625rem,1.46vw,1.6875rem);
@@ -173,6 +174,9 @@ dialog::backdrop{background:#13261e82}
 dialog h2{font:400 1.34rem/1.5 var(--mincho);letter-spacing:.15em;margin-bottom:1em}
 dialog button{position:absolute;right:8px;top:8px;width:44px;height:44px;font:300 26px/1 system-ui}
 dialog p+p,dialog ul{margin-top:1em}
+#about{width:min(39rem,90vw)}
+#about p{word-break:keep-all;overflow-wrap:anywhere}
+#about p span{display:inline-block}
 dialog ul{list-style:none;padding:0}
 dialog li a{display:inline-block;padding:6px 0}
 html:has(dialog[open]){overflow:hidden}
@@ -257,6 +261,7 @@ dialog a{text-decoration:underline}
   footer{margin-top:clamp(40px,11.45vw,65px);padding-block:15px 22px;justify-content:center}
   footer i{display:none}
   dialog{padding:32px 24px 26px;font-size:.9rem;line-height:1.82}
+  #about{width:min(34rem,90vw);padding-inline:min(4vw,24px)}
   dialog h2{font-size:1.15rem}
 }
 @media(max-width:720px) and (aspect-ratio > 4/5){

@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="./media/sprig.svg?v=branch">
   <link rel="preload" as="font" href="./media/cormorant-normal.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./media/cormorant-italic.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./garden.css?v=b5e190c12302">
+  <link rel="stylesheet" href="./garden.css?v=4991c6ac39a5">
   <script defer src="./garden.js"></script>
 </head>
 <body>
@@ -33,12 +33,12 @@
     <div class="masthead">
       <img class="sprig" width="120" height="56" src="./media/branch.svg" alt="">
       <nav aria-label="作品の案内">
-        <button aria-controls="about" aria-haspopup="dialog">この作品について</button>
+        <button aria-controls="about" aria-haspopup="dialog" lang="en">About</button>
       </nav>
     </div>
     <div class="title">
-      <h1 lang="en">The Garden <i>After Us</i></h1>
-      <p>人間が去ったあと、<wbr>街は庭になる。</p>
+      <h1 lang="en">The Garden <span>After Us</span></h1>
+      <p hidden>人間が去ったあと、<wbr>街は庭になる。</p>
     </div>
     <div class="hero-foot">
       <a class="choose" href="#locations">場所を選ぶ <svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 0v22m-7-7 7 7 7-7"/></svg></a>
@@ -133,11 +133,11 @@
   </footer>
   <dialog id="about" aria-labelledby="about-title">
     <form method="dialog"><button aria-label="閉じる">×</button></form>
-    <h2 id="about-title">この作品について</h2>
-    <p>いつものホームに、電車が来なくなったら。信号を待つ人のいない交差点に、どんな木が育つだろう。</p>
-    <p>冒頭の映像では、夕暮れの車窓を蔦が覆い、銀座の時計に差す光がふたたび車窓へ戻ります。</p>
-    <p>自由が丘駅、銀座四丁目交差点、日本橋、六本木ヒルズを歩きながら、同じ場所で100年先の景色に切り替えられます。足もとの小さな草や、橋の上で水面に揺れる蓮にも目を向けてみてください。六本木の展望台からは、東京湾まで見渡せます。</p>
-    <p>街並みは実在の場所をもとに再構成しています。2127年の風景は想像で描いたものです。</p>
+    <h2 id="about-title" lang="en">About</h2>
+    <p>いつものホームに、電車が来なくなったら。<br>信号を待つ人のいない交差点に、どんな木が育つだろう。</p>
+    <p>ポストアポカリプスを<span>テーマに、変容する</span>東京の風景を記録しました。</p>
+    <p>目的やゴールはありません。<br>崩れた構造物、足もとの小さな草、橋の上で水面に揺れる蓮、星が見えるようになった夜空。<br>広大な庭になった東京に<wbr>目を向けてみてください。</p>
+    <p>音が出ます。イヤホンをするなどして<wbr>お楽しみください。</p>
   </dialog>
   <dialog id="credits" aria-labelledby="credits-title">
     <form method="dialog"><button aria-label="閉じる">×</button></form>
@@ -147,7 +147,7 @@
       <li><a href="./ginza/CREDITS.txt" target="_blank" rel="noopener">銀座の素材とライセンス ↗</a></li>
       <li><a href="./nihonbashi/CREDITS.txt" target="_blank" rel="noopener">日本橋の素材とライセンス ↗</a></li>
       <li><a href="./roppongi/CREDITS.txt" target="_blank" rel="noopener">六本木ヒルズの素材とライセンス ↗</a></li>
-      <li><a href="./roppongi/THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js のライセンス（六本木ヒルズ） ↗</a></li>
+      <li><a href="./roppongi/THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js のライセンス ↗</a></li>
       <li><a href="./media/cormorant-license.txt" target="_blank" rel="noopener">Cormorant Garamond のライセンス ↗</a></li>
     </ul>
   </dialog>

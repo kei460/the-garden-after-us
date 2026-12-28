@@ -196,6 +196,17 @@ for (const card of document.querySelectorAll('#locations article')) {
   window.addEventListener('pagehide', () => { hovering = focused = pinned = false; update() })
 }
 
+// A click can inherit :focus-visible from a previously focused button or a
+// native dialog. Keep focus intact and leave Escape in the opening mode.
+document.addEventListener('pointerdown', () => {
+  document.documentElement.setAttribute('data-pointer-focus', '')
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Tab' || event.key === 'Enter' || event.key === ' ') {
+    document.documentElement.removeAttribute('data-pointer-focus')
+  }
+})
+
 for (const button of document.querySelectorAll('button[aria-controls][aria-haspopup="dialog"]')) {
   const panel = document.getElementById(button.getAttribute('aria-controls'))
   button.addEventListener('click', () => {

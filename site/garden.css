@@ -31,6 +31,7 @@ a,button{color:inherit;touch-action:manipulation}
 a{text-decoration:none;text-underline-offset:.32em;text-decoration-thickness:1px}
 button{background:none;border:0;border-radius:0;padding:0;font:inherit;letter-spacing:inherit;cursor:pointer}
 :focus-visible{outline:2px solid #405c47;outline-offset:5px}
+:root[data-pointer-focus] :is(button,a):focus-visible{outline:none}
 [hidden]{display:none!important}
 
 /* Motion stays in the image plane. The three rows also accommodate larger type. */

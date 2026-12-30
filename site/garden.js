@@ -18,7 +18,7 @@ let locationName
 let lastOpacity
 
 function caption(time) {
-  const ginza = time >= 12 && time < 23
+  const ginza = time >= 10 && time < 23
   if (ginza !== locationName) {
     locationName = ginza
     place.textContent = ginza ? '銀座四丁目' : '自由が丘駅'
@@ -29,10 +29,10 @@ function caption(time) {
       place.append(suffix)
     }
   }
-  const date = time >= 9.4 && time < 22.6 ? '2127' : '2027'
+  const date = time >= 9.4 && time < 20.6 ? '2127' : '2027'
   if (year.textContent !== date) year.textContent = date
   const fade = (start, end) => Math.min(1, Math.max(0, 1 - (time - start) / .24, (time - end) / .24))
-  const opacity = Math.min(fade(6, 9.4), fade(21, 22.6))
+  const opacity = Math.min(fade(6, 9.4), fade(19, 20.6))
   if (opacity !== lastOpacity) {
     year.style.opacity = opacity
     year.setAttribute('aria-hidden', String(opacity === 0))
@@ -44,16 +44,22 @@ function sync() {
   caption(video.classList.contains('ready') ? video.currentTime : 0)
 }
 
-function track() {
-  sync()
-  if (!video.paused) animation = requestAnimationFrame(track)
+function track(_, frame) {
+  // At a cut the playback clock can lead the frame on screen.
+  if (frame && video.classList.contains('ready')) caption(frame.mediaTime)
+  else sync()
+  if (video.paused) return
+  animation = video.requestVideoFrameCallback
+    ? video.requestVideoFrameCallback(track)
+    : requestAnimationFrame(track)
 }
 
 function state() {
   const running = !video.paused && !failed
   play.classList.toggle('playing', running)
   play.setAttribute('aria-label', running ? '背景動画を一時停止' : '背景動画を再生')
-  cancelAnimationFrame(animation)
+  if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(animation)
+  else cancelAnimationFrame(animation)
   track()
 }
 
@@ -76,7 +82,9 @@ function fallback() {
 }
 
 function loadSource() {
-  const src = './media/garden-loop' + (portrait.matches ? '-portrait' : '') + '.mp4'
+  const src = portrait.matches
+    ? './media/garden-loop-portrait.mp4?v=5de330f406cf'
+    : './media/garden-loop.mp4?v=ee790f60bdba'
   if (video.getAttribute('src') === src) return
   // Keep the same point in the film across device rotation, including while paused.
   const position = video.currentTime
@@ -117,7 +125,7 @@ function initFilm() {
   })
   video.addEventListener('error', fallback)
   for (const event of ['play', 'pause', 'playing']) video.addEventListener(event, state)
-  for (const event of ['seeked', 'timeupdate']) video.addEventListener(event, sync)
+  if (!video.requestVideoFrameCallback) video.addEventListener('timeupdate', sync)
   // An autoplay refusal may still load data. Do not uncover the player until a frame exists.
   function reveal() {
     if (!failed && video.readyState >= 2 && (wanted || video.currentTime > 0)) {

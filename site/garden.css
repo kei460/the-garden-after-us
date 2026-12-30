@@ -221,6 +221,10 @@ dialog a{text-decoration:underline}
   .caption h3 span{font-size:13px}
   .enter{font-size:14px}
 }
+/* Keep the destination sign inside the wide film's crop up to the portrait switch. */
+@media(max-aspect-ratio:1/1){
+  .poster img,.hero video{object-position:calc(50% + 50vw - 50svh) 28%}
+}
 @media(max-aspect-ratio:4/5){
   .hero{min-height:83svh;grid-template-rows:auto 1fr auto}
   .poster img,.hero video{object-position:50% 40%}

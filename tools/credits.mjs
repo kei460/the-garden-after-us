@@ -95,8 +95,82 @@ const references = {
   peds24:'Valdrada · peds24'
 }
 
-// Preserve paragraph order. Unwrap hard-wrapped prose, keeping references
-// and the individual items in credit lists on their own lines.
+const byName = new Intl.Collator('en',{sensitivity:'base',numeric:true}).compare
+
+// Each package travels with its entire notice. Leave the source text files untouched.
+function orderSoftware(blocks) {
+  const start = blocks.findIndex(s=>s.startsWith('Jiyūgaoka WebGPU study · '))
+  if (start < 0) return
+  const end = blocks.findIndex((s,i)=>i>start && s.startsWith('# '))
+  const software = blocks.splice(start,(end<0 ? blocks.length : end)-start)
+  const [name,...byline] = software.shift().split(' · ')
+  const packages = [{name,body:[byline.join(' · ')]}]
+  for (const block of software) {
+    if (/^(three|ktx-parse|gputex|three-mesh-bvh|zstddec)$/.test(block)) {
+      packages.push({name:block,body:[]})
+    } else if (block==='BSD License') {
+      packages.push({name:'Zstandard',body:[block]})
+    } else if (block!=='***') packages.at(-1).body.push(block)
+  }
+  blocks.push('# Software')
+  for (const entry of packages.sort((a,b)=>byName(a.name,b.name))) {
+    blocks.push('## '+entry.name,...entry.body)
+  }
+}
+
+// Keep the WebGPU study and its subsequent development notes in sequence.
+// They refer to the preceding sections by position.
+function orderAssetHeadings(blocks) {
+  const output = [], entries = []
+  function flush() {
+    for (const entry of entries.sort((a,b)=>byName(a[0],b[0]))) output.push(...entry)
+    entries.length = 0
+  }
+  for (const block of blocks) {
+    if (block.startsWith('# ') || block.startsWith('Web edition —')) flush()
+    if (/^## (Skies and surfaces|Poster photos and sound|WebGPU study|The Garden After Us|NISSAN CROSSING display car)$/.test(block)) {
+      entries.push([block])
+    } else (entries.at(-1) || output).push(block)
+  }
+  flush()
+  return output
+}
+
+// A list item can credit multiple assets to the same author. Keep it intact.
+function assetName(item) {
+  return item.match(/^- (?:Previous study only — )?\[([^\]]+)\]/)?.[1]
+    || item.match(/^- (?:\*\*)?(CARLA Simulator|Microsoft Rocketbox Avatar Library)/)?.[1]
+}
+function orderAssets(blocks) {
+  return orderAssetHeadings(blocks).map(block=>{
+    if (block.startsWith('表面素材\nPoly Haven')) {
+      const [title,provider,...items] = block.split('\n')
+      const note = items.pop()
+      return [title,provider,...items.sort(byName),note].join('\n')
+    }
+    if (!block.startsWith('- ') || block.startsWith('- [Three.js]')) return block
+    const items = block.split(/\n(?=- )/)
+    const assets = items.filter(assetName)
+    if (assets.length<2) return block
+    const notes = items.filter(item=>!assetName(item))
+    assets.sort((a,b)=>byName(assetName(a),assetName(b)))
+    return [...assets,...notes].join('\n')
+  })
+}
+
+// The Nihonbashi source combines several independent credits in one paragraph.
+// Split only at known attribution boundaries, never inside the terms or source links.
+function orderProduction(blocks) {
+  const start = blocks.findIndex(s=>s.startsWith('The Garden After Us 共通の表示'))
+  if (start<0) return
+  const end = blocks.findIndex((s,i)=>i>start && s.startsWith('環境音と効果音'))
+  const text = blocks.splice(start,(end<0 ? blocks.length : end)-start).join('\n')
+  const [intro,...items] = text.replace('. Basis Universal,','.\nBasis Universal,')
+    .split(/\n(?=WebGPU study based on |Three\.js and add-ons,|KTX, |Basis Universal,|Meshoptimizer by |Poly Haven,|Signal housing |CARLA Simulator |Microsoft Rocketbox |100STYLE by )/)
+  blocks.splice(start,0,intro,...items.sort(byName))
+}
+
+// Unwrap hard-wrapped prose, keeping references and list entries on their own lines.
 function paragraph(key,block) {
   if (/^[-*] /.test(block)) {
     const items = block.split(/\n(?=[*-] )/).map(s=>'<li>'+inline(key,s.slice(2))+'</li>')
@@ -143,14 +217,13 @@ function sections(key,blocks) {
       body = block.slice('出典　'.length)
     }
     else if (['地理データ','表面素材','形状と配置の参考','環境音と効果音'].includes(first)) start(first)
-    else if (/^(## |three$|ktx-parse$|gputex$|three-mesh-bvh$|zstddec$|BSD License$|PREAMBLE$|DEFINITIONS$|PERMISSION & CONDITIONS$|TERMINATION$|DISCLAIMER$)/.test(first)) {
+    else if (/^(## |PREAMBLE$|DEFINITIONS$|PERMISSION & CONDITIONS$|TERMINATION$|DISCLAIMER$)/.test(first)) {
       group.items.push('<h3 lang="en">'+escape(first.replace(/^## /,''))+'</h3>')
     } else if (block==='***') continue
     else if (/^-{5,}$/.test(first)) {
       group.items.push('<h3 lang="en">'+escape(rest[0])+'</h3>')
       continue
     } else {
-      if (first.startsWith('Jiyūgaoka WebGPU study')) start('Software')
       if (first.startsWith('The Garden After Us 共通の表示')) start('制作・技術')
       if (first.startsWith('Three.js　MIT')) start('ライセンス')
       body = block
@@ -182,12 +255,14 @@ export function creditPage(dir,key) {
     if (last.length) blocks.push(last.join('\n'))
   }
   if (introEdits[key]) blocks[0] = blocks[0].replace(...introEdits[key])
+  if (key==='nihonbashi') orderProduction(blocks)
   // Keep the introductory PLATEAU citation if the detailed credit ever loses its link.
   if (key==='jiyugaoka' || key==='ginza') {
     const citation = blocks[0].match(/\n出典　国土交通省 Project PLATEAU「.+」\n(https:\/\/www\.geospatial\.jp\/ckan\/dataset\/plateau-[\w-]+)$/)
     if (citation && blocks.slice(1).some(block=>block.match(/https?:\/\/[^\s)]+/g)?.includes(citation[1]))) {
       blocks[0] = blocks[0].slice(0,citation.index)
     }
+    orderSoftware(blocks)
   }
   const name = title.slice(prefix.length)
   const css = file => version(join(dir,file))
@@ -212,7 +287,7 @@ export function creditPage(dir,key) {
     '    <h1><i lang="en">The Garden After Us</i> <span'+lang(name)+'>— '+escape(name)+'</span></h1>',
     '  </header>',
     '  <main>',
-    sections(key,blocks),
+    sections(key,licenses[key] ? blocks : orderAssets(blocks)),
     '  </main>',
     '</body>',
     '</html>',

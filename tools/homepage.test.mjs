@@ -99,8 +99,39 @@ test('Credit pages use the full notices, preserve destinations and link back wit
       assert(details.includes('href="'+dataset+'"'))
       assert(details.includes('国土交通省 Project PLATEAU'))
     }
-    assert.deepEqual([...page.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&')),urls)
+    // Display order can change, but every destination and its multiplicity must survive.
+    const links = [...page.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'))
+    assert.deepEqual(links.sort(),urls.sort())
   }
+})
+
+test('Area credits keep the introduction first and sort intact attributions by name', t=>{
+  const site = join(root,'site')
+  if (!readFileSync(join(site,'index.html'),'utf8').includes('href="./credits/')) return t.skip('Earlier gallery')
+  const page = key=>creditPage(site,key)
+  const inOrder = (text,names)=>{
+    const positions = names.map(name=>text.indexOf(name))
+    for (const [i,pos] of positions.entries()) assert(pos>=0 && (!i || pos>positions[i-1]),names[i])
+  }
+  for (const key of ['jiyugaoka','ginza']) {
+    const html = page(key)
+    inOrder(html,['>Credits</h2>','>Asset credits</h2>','>Software</h2>'])
+    const software = html.split('>Software</h2>')[1].split('</section>')[0]
+    const names = [...software.matchAll(/<h3 lang="en">([^<]+)<\/h3>/g)].map(m=>m[1])
+    assert.deepEqual(names,['gputex','Jiyūgaoka WebGPU study','ktx-parse','three','three-mesh-bvh','Zstandard','zstddec'])
+    const notices = software.split(/<h3 lang="en">[^<]+<\/h3>/).slice(1)
+    const owners = ['GPUtex contributors','norio','Don McCurdy','three.js authors','Garrett Johnson','Yann Collet','Don McCurdy']
+    notices.forEach((entry,i)=>{
+      assert(entry.includes(owners[i]),names[i])
+      assert(entry.includes(names[i]==='Zstandard' ? 'Redistribution and use' : 'Permission is hereby granted'),names[i])
+      assert(entry.includes('AS IS'),names[i])
+    })
+    for (const group of html.split('>Skies and surfaces</h3>').slice(1)) {
+      inOrder(group.split('</ul>')[0],['>Asphalt 02<','>Concrete Floor<','>Corrugated Iron<','>Qwantani Sunrise<','>Rusty Metal 04<'])
+    }
+  }
+  inOrder(page('nihonbashi'),['>Credits</h2>','>制作・技術</h2>','100STYLE by','Basis Universal,','CARLA Simulator','KTX, Zstandard','Meshoptimizer by','Microsoft Rocketbox','Poly Haven,','Signal housing','Three.js and add-ons','WebGPU study based on'])
+  inOrder(page('roppongi'),['>Credits</h2>','>表面素材</h2>','Concrete Floor Worn 001','Concrete Moss','Fine Grained Wood','Forest Floor','Rusty Metal 04'])
 })
 
 test('Numbered notices retain the place, date and body when formatted', ()=>{

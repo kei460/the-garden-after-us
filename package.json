@@ -5,6 +5,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "preview": "node tools/preview.mjs",
+    "credits": "node tools/credits.mjs",
     "validate": "node tools/validate.mjs",
     "check:remote": "node tools/check-remote.mjs",
     "versions": "node tools/versions.mjs",

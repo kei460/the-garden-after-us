@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { writeFileSync, copyFileSync, cpSync, readdirSync, mkdirSync } from 'node:fs'
 import { read, site, url } from './lib.mjs'
+import { creditHeading } from './credits.mjs'
 
 function replace(text, pattern, replacement) {
   const out = text.replace(pattern,replacement)
@@ -16,7 +17,7 @@ const signature = key => `<div class="signature">
         <div class="garden-links">${back}</div>
       </div>`
 const creditFile = {jiyugaoka:'third-party.txt',ginza:'CREDITS.txt'}
-// Both the homepage and the works link directly to these notices.
+// The HTML credits and the downloadable notices share these attributions.
 const attribution = {
   jiyugaoka: `The Garden After Us — 自由が丘駅
 
@@ -174,6 +175,23 @@ export function adapt(key,work) {
   writeFileSync(src,main)
 }
 
+// Apply the same changes to the public copies on every build, after Vite
+// has finished resolving links relative to the individual work.
+export function formatCredits(key,out) {
+  const index = join(out,'index.html')
+  const notice = creditFile[key] || 'CREDITS.txt'
+  const link = 'href="../credits/'+key+'.html"'
+  const html = read(index).replace('href="./'+notice+'"',link)
+  assert(html.includes(link),'Missing credits link for '+key)
+  writeFileSync(index,html)
+  if (key==='nihonbashi'||key==='roppongi') {
+    const file = join(out,notice)
+    const text = creditHeading(read(file))
+    assert(text.startsWith('The Garden After Us — '),'Review the credits heading for '+key)
+    writeFileSync(file,text)
+  }
+}
+
 export function collect(key,work,out) {
   const dist = join(work,key==='nihonbashi'?'quality/estuary':'dist')
   mkdirSync(out)
@@ -181,6 +199,7 @@ export function collect(key,work,out) {
     if (/^(compare|review|pass\d+)$/.test(name)) continue
     cpSync(join(dist,name),join(out,name),{recursive:true,filter:path=>!['models/car.glb','models/human.glb'].some(retired=>path===join(dist,retired))})
   }
+  formatCredits(key,out)
   if (key==='nihonbashi'||key==='roppongi') return
   copyFileSync(join(work,'LICENSE'),join(out,'LICENSE.txt'))
   if (key==='ginza') {

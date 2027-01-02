@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { root } from './lib.mjs'
 import { checkFront, scan } from './validate.mjs'
+import { creditHeading, creditPage, notices } from './credits.mjs'
 
 test('The gallery and the filmed homepage each require their own complete manifest', () => {
   const gallery = ['index.html','garden.js','garden.css','media/share.jpg','media/branch.svg','media/sprig.svg',
@@ -44,10 +45,70 @@ test('The four-work homepage keeps all credit links available without scripts', 
   const dialog = html.match(/<dialog id="credits"[^>]*>([\s\S]*?)<\/dialog>/)[1]
   const fallback = html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]
   assert.deepEqual(links(fallback),links(dialog))
-  for (const path of ['jiyugaoka/third-party.txt','ginza/CREDITS.txt','nihonbashi/CREDITS.txt',
-    'roppongi/CREDITS.txt','roppongi/THREE-LICENSE.txt','media/cormorant-license.txt']) {
-    assert(links(dialog).includes('./'+path))
+  const paths = Object.keys(notices).map(name=>'./credits/'+name+'.html')
+  if (links(dialog).some(path=>path.startsWith('./credits/'))) assert.deepEqual(links(dialog),paths.sort())
+  else assert.deepEqual(links(dialog),Object.values(notices).map(path=>'./'+path).sort())
+})
+
+test('Credit pages use the full notices, preserve destinations and link back without scripts', t=>{
+  const site = join(root,'site')
+  const text = path=>readFileSync(join(site,path),'utf8')
+  if (!text('index.html').includes('href="./credits/')) return t.skip('Earlier gallery')
+  const places = {jiyugaoka:'自由が丘駅',ginza:'銀座四丁目交差点',nihonbashi:'日本橋・滝の広場',roppongi:'六本木ヒルズ展望台'}
+  const intros = {
+    jiyugaoka:'本作は、目黒区の3D都市モデルをもとに構成したフィクションです。実際の交通規制などを示すものではありません。',
+    ginza:'本作は、中央区の3D都市モデルをもとに構成したフィクションです。実際の交通規制などを示すものではありません。',
+    nihonbashi:'本作は、公表資料や写真を元に構成したフィクションです。実際の交通規制などを示すものではありません。',
+    roppongi:'本作は、フィクションです。施設の公式案内ではありません。'
   }
+  const names = {...places,three:'Three.js',cormorant:'Cormorant Garamond'}
+  for (const [key,path] of Object.entries(notices)) {
+    const page = text('credits/'+key+'.html')
+    const source = text(path)
+    const title = 'The Garden After Us — '+names[key]
+    assert.equal(page,creditPage(site,key))
+    assert(page.includes('<title>'+title+'</title>'))
+    assert.equal(page.match(/<h1>(.*)<\/h1>/)[1].replace(/<[^>]*>/g,''),title)
+    assert.match(page,/<nav [^>]*>\s*<a [^>]*href="\.\.\/index.html">.*<span class="hover-line">トップに戻る<\/span>/)
+    assert.doesNotMatch(page,/テキスト版を開く|class="original"/)
+    if (key==='jiyugaoka') assert(page.includes('href="../'+path+'">dependency notices</a>'))
+    assert.doesNotMatch(page,/<script\b|<pre\b/)
+    if (key in places) {
+      const styled = text(key+'/index.html').includes('href="../credits/'+key+'.html"')
+      assert((styled ? source : creditHeading(source)).startsWith(title+'\n'))
+      const intro = page.match(/<main>\s*<section>\s*<h2 lang="en">Credits<\/h2>\s*<div class="copy">\s*<p>([^<]+)<\/p>/)
+      assert.equal(intro?.[1],intros[key],key)
+    }
+    if (key==='nihonbashi') {
+      assert.doesNotMatch(page,/2027年1月上旬|環境音と効果音|日本橋の交通音/)
+      assert(page.includes('<p>'+intros[key]+'</p>'))
+    }
+    if (key==='roppongi') {
+      assert.match(page,/<h2 lang="en">Credits<\/h2>[^]*?<p>本作は[^]*?<h2>地理データ<\/h2>/)
+      assert.equal(page.match(/施設の公式案内ではありません。/g)?.length,1)
+      assert.doesNotMatch(page,/<h2>ライセンス<\/h2>|THREE-LICENSE\.txt/)
+      assert(source.includes('THREE-LICENSE.txt'))
+      assert(text('index.html').includes('href="./credits/three.html"'))
+    }
+    const urls = source.match(/https?:\/\/[^\s)]+/g) || []
+    if (key==='jiyugaoka' || key==='ginza') {
+      const dataset = urls.shift()
+      assert.match(dataset,/^https:\/\/www\.geospatial\.jp\/ckan\/dataset\/plateau-/)
+      assert.equal(urls.filter(url=>url===dataset).length,1)
+      const details = page.slice(page.indexOf('</section>'))
+      assert(details.includes('href="'+dataset+'"'))
+      assert(details.includes('国土交通省 Project PLATEAU'))
+    }
+    assert.deepEqual([...page.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&')),urls)
+  }
+})
+
+test('Numbered notices retain the place, date and body when formatted', ()=>{
+  const bridge = 'The Garden After Us 03\n日本橋・滝の広場　2027年1月上旬\n\n出典'
+  const tower = 'The Garden After Us 04　六本木ヒルズ展望台\n\n地理データ'
+  assert.equal(creditHeading(bridge),'The Garden After Us — 日本橋・滝の広場\n\n2027年1月上旬\n\n出典')
+  assert.equal(creditHeading(tower),'The Garden After Us — 六本木ヒルズ展望台\n\n地理データ')
+  for (const source of [bridge,tower]) assert.equal(creditHeading(creditHeading(source)),creditHeading(source))
 })
 
 test('Hidden files are still rejected in staged site directories', t => {

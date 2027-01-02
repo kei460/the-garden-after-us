@@ -29,6 +29,10 @@ npm run preview
 
 [ローカルの入口](http://127.0.0.1:4173/the-garden-after-us/) を開きます。ポートは `PORT=4174 npm run preview` のように変更できます。終了は Control+C です。
 
+## クレジットを更新する
+
+作品とライセンスのテキストから、JavaScript が無効でも読めるページを生成します。作品の更新・復旧で出典が変わったときや、トップの CSS、クレジットの CSS、生成処理を編集したときは、`npm run credits` を実行してから `npm run validate` で照合します。生成する6件の HTML は `site/credits/` にあり、体裁は同じフォルダの `credits.css` と `tools/credits.mjs` で調整します。
+
 ## 作品を更新する
 
 管理者は Git、GitHub CLI、各参照元の読み取り権限も用意します。設定例は [tools/sources.example.json](tools/sources.example.json) です。実際の値は Git 管理外の `../.local/sources.json` に置きます。保存先を変更する場合はすべてのリポジトリの外を `GARDEN_LOCAL` に指定してください。`repo` は公開用リポジトリから見た相対パスか絶対パス、`source` は参照元ルートからビルド起点までの相対パス、`baseline` は最初に照合した完全なコミット SHA です。

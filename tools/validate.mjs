@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { join, dirname, resolve, relative } from 'node:path'
 import { readdirSync, readFileSync, lstatSync, existsSync } from 'node:fs'
 import { site, keys, read, json, root, url, git } from './lib.mjs'
+import { notices, creditPage } from './credits.mjs'
 
 export const required = json(join(root,'tools/required.json'))
 const front = ['index.html','garden.js','garden.css','media/share.jpg','media/branch.svg','media/sprig.svg',
@@ -14,7 +15,7 @@ const film = [
 ]
 const unsafe = /(?:\/Users\/|\/private\/var\/|localhost|127\.0\.0\.1|file:\/\/[/a-z]|sourceMappingURL|github\.com\/kei460\/|codex\/|gh[pousr]_[\w]{30,}|github_pat_[\w]+|BEGIN [A-Z ]*PRIVATE KEY|https?:\/\/[^/\s]+:[^/\s]+@)/i
 
-export function scan(dir) {
+export function scan(dir,work) {
   const list = []
   function visit(prefix) {
     for (const name of readdirSync(join(dir,prefix)).sort()) {
@@ -36,6 +37,9 @@ export function scan(dir) {
         if (name.endsWith('.html')) {
           for (const [,ref] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
             if (/^(#|https:)/.test(ref) || ref==='../') continue
+            // A staged work is checked in isolation. The full site scan resolves this link.
+            if (work && path==='index.html' && ref==='../credits/'+work+'.html') continue
+            if (ref==='http://scripts.sil.org/OFL' && path==='credits/cormorant.html') continue
             const file = ref.split(/[?#]/,1)[0]
             assert(file && !file.startsWith('/') && existsSync(resolve(dir,dirname(path),file)),'Bad URL '+path+' '+ref)
           }
@@ -51,7 +55,7 @@ export function digest(list) {
   return createHash('sha256').update(JSON.stringify(list)).digest('hex')
 }
 export function workCheck(key,dir) {
-  const list = scan(dir)
+  const list = scan(dir,key)
   const expected = new Set(['index.html',...required[key]])
   if (key!=='roppongi') expected.add('LICENSE.txt')
   const html = read(join(dir,'index.html'))
@@ -91,7 +95,7 @@ export function workCheck(key,dir) {
   if (key==='roppongi') {
     assert.match(html,/id="garden-loading"/)
     assert.match(html,/id="audio"/)
-    assert(html.includes('href="./CREDITS.txt"'))
+    assert(html.includes('href="./CREDITS.txt"') || html.includes('href="../credits/roppongi.html"'))
     assert(html.includes('href="./sprig.svg?v=branch"'))
     const assets=list.filter(f=>f.path.startsWith('assets/'))
     assert.equal(assets.length,3,'Expected one module, one engine and one stylesheet')
@@ -133,14 +137,23 @@ export function workCheck(key,dir) {
 export function checkFront(html, paths) {
   // A site restored from before the film has just the original gallery.
   const expected = /<video\b/i.test(html) ? [...front,...film] : [...front]
+  const styled = html.includes('href="./credits/')
+  if (styled) {
+    expected.push('credits/credits.css')
+    for (const key of Object.keys(notices)) {
+      const page='credits/'+key+'.html'
+      expected.push(page)
+      assert(html.includes('href="./'+page+'"'),'Missing credits link for '+key)
+    }
+  }
   for (const k of ['nihonbashi','roppongi']) {
     if (!html.includes('href="./'+k+'/"')) continue
     expected.push('media/'+k+'-2027.webp','media/'+k+'-2127.webp')
-    assert(html.includes('href="./'+k+'/CREDITS.txt"'))
+    if (!styled) assert(html.includes('href="./'+k+'/CREDITS.txt"'))
   }
   if (html.includes('href="./roppongi/"')) {
     assert(html.includes('href="./nihonbashi/"'))
-    assert(html.includes('href="./roppongi/THREE-LICENSE.txt"'))
+    if (!styled) assert(html.includes('href="./roppongi/THREE-LICENSE.txt"'))
   }
   assert.deepEqual([...paths].sort(),expected.sort())
 }
@@ -152,6 +165,12 @@ export function validate(dir=site) {
   const top = files.filter(f=>!keys.includes(f.path.split('/')[0]))
   const html = read(join(dir,'index.html'))
   checkFront(html,top.map(f=>f.path))
+  if (html.includes('href="./credits/')) {
+    for (const key of Object.keys(notices)) {
+      const path=join(dir,'credits',key+'.html')
+      assert(read(path)===creditPage(dir,key),'Stale credits for '+key+' — run npm run credits')
+    }
+  }
   for (const k of keys) assert.equal(html.includes('href="./'+k+'/"'),works.includes(k),'Gallery mismatch for '+k)
   assert(html.includes(url+'media/share.jpg'))
   const bytes = files.reduce((n,f)=>n+f.size,0)

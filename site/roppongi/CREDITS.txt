@@ -1,4 +1,4 @@
-The Garden After Us 04　六本木ヒルズ展望台
+The Garden After Us — 六本木ヒルズ展望台
 
 地理データ
 国土交通省「3D都市モデル（Project PLATEAU）」を加工して作成。

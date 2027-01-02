@@ -164,7 +164,8 @@ article{position:relative;min-width:0}
 .caption{gap:6px;align-items:flex-end;flex-wrap:wrap;padding:clamp(16px,1.43vw,32px) 0 0}
 .caption h3{font-size:clamp(20px,1.875vw,38px);letter-spacing:.115em;line-height:1.38}
 .caption h3 span{display:block;font:400 clamp(13px,1.12vw,20px)/1.2 var(--roman);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.51em}
-.enter{font-size:clamp(14px,1.16vw,21px);letter-spacing:.12em;line-height:1.6;white-space:nowrap;margin-bottom:.12em;border-bottom:1px solid transparent;transition:border-color .25s}
+.enter{font-size:clamp(14px,1.16vw,21px);letter-spacing:.12em;line-height:1.6;white-space:nowrap;margin-bottom:.12em}
+.enter,.hover-line::after{border-bottom:1px solid transparent;transition:border-color .25s}
 .enter svg{width:.78em;height:.78em;stroke:currentColor;stroke-width:1.5;fill:none;margin-left:.31em}
 .future .enter,.visit:focus-visible .enter{border-color:currentColor}
 .switch{display:none}
@@ -183,7 +184,7 @@ dialog li a{display:inline-block;padding:6px 0}
 html:has(dialog[open]){overflow:hidden}
 dialog a{text-decoration:underline}
 @media(hover:hover){
-  .visit:hover .enter{border-color:currentColor}
+  .visit:hover .enter,:is(a,button):hover>.hover-line::after{border-color:currentColor}
   footer button:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
   .hover-line{position:relative}
   .hover-line::after{
@@ -191,13 +192,8 @@ dialog a{text-decoration:underline}
     position:absolute;
     inset-inline:0;
     top:calc(50% + .75em);
-    border-bottom:1px solid currentColor;
-    transform:scaleX(0);
-    transform-origin:left;
-    transition:transform .3s ease-out;
     pointer-events:none;
   }
-  :is(a,button):hover>.hover-line::after{transform:scaleX(1)}
 }
 @media(hover:none),(pointer:coarse){
   .touch-hint{display:block}

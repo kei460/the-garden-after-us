@@ -184,7 +184,20 @@ html:has(dialog[open]){overflow:hidden}
 dialog a{text-decoration:underline}
 @media(hover:hover){
   .visit:hover .enter{border-color:currentColor}
-  nav button:hover,footer button:hover,footer a:hover,.choose:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+  footer button:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+  .hover-line{position:relative}
+  .hover-line::after{
+    content:"";
+    position:absolute;
+    inset-inline:0;
+    top:calc(50% + .75em);
+    border-bottom:1px solid currentColor;
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .3s ease-out;
+    pointer-events:none;
+  }
+  :is(a,button):hover>.hover-line::after{transform:scaleX(1)}
 }
 @media(hover:none),(pointer:coarse){
   .touch-hint{display:block}
@@ -317,7 +330,7 @@ dialog a{text-decoration:underline}
   html{scroll-behavior:smooth}
 }
 @media(prefers-reduced-motion:reduce){
-  .later,.date span,.enter{transition:none!important}
+  .later,.date span,.enter,.hover-line::after{transition:none!important}
 }
 @media(scripting:none){
   .masthead nav,footer button,.gallery-heading p{display:none}
